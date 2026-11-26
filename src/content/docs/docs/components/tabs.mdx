@@ -26,7 +26,7 @@ Tabs
 └── TabsPanel
 ```
 
-每对 `TabsTab` 与 `TabsPanel` 用同一个唯一 `value` 配对，列表要有无障碍名字（`aria-label`）。`defaultValue` 指定初始标签，否则选中第一个可用标签。`TabsTabIcon` 与 `TabsIndicator` 可选。
+每对 `TabsTab` 与 `TabsPanel` 用同一个唯一 `value` 配对，列表要有无障碍名字（`aria-label`）。`defaultValue` 指定初始标签，否则选中第一个可用标签。服务端渲染时，若面板排在列表之前（例如底部标签栏），需传 `defaultValue` 或受控 `value`，水合前才能渲染出对应面板。`TabsTabIcon` 与 `TabsIndicator` 可选。
 
 ## 用法
 
@@ -66,7 +66,7 @@ function Example() {
 
 ## 指示器与面板动画
 
-`TabsIndicator` 测量选中标签，放进 `position: relative` 的列表里，用它的 CSS 变量画下划线或背景块，标签或列表尺寸变化时重新测量：
+`TabsIndicator` 测量选中标签，放进 `position: relative` 的列表里，用它的 CSS 变量画下划线或背景块，标签或列表尺寸变化时重新测量。就位后它会获得 `data-visible`；此前（如服务端首屏脚本运行前）变量尚未设置，可在 `:not([data-visible])` 时隐藏它。传 `followHover` 后，指示器会在指针悬停时跟随对应标签，移出列表后回到选中标签：
 
 ```css
 [data-slot="tabs-list"] {
@@ -135,7 +135,7 @@ function Example() {
 | `hiddenUntilFound` | `boolean` | 隐藏面板可被页内查找命中并选中。 |
 | `controller` | `object` | 用 `createTabsController()` 创建。 |
 
-`TabsTab` 必填 `value`，另有 `disabled`；`TabsPanel` 必填 `value`，另有 `keepMounted`、`hiddenUntilFound`；`TabsTabIcon` 有 `mirror`。
+`TabsTab` 必填 `value`，另有 `disabled`；`TabsPanel` 必填 `value`，另有 `keepMounted`、`hiddenUntilFound`；`TabsIndicator` 有 `followHover`；`TabsTabIcon` 有 `mirror`。
 
 ## 键盘与无障碍
 

@@ -144,7 +144,7 @@ const [value, setValue] = React.useState<string | null>("editor");
 - 列表：`ArrowUp` / `ArrowDown` 移动高亮，`Home` / `End` 跳到首尾，`Enter` / `Space` 选中，`Escape` 关闭。
 - 键入字符按 typeahead 定位匹配项；`loop` 控制方向键是否首尾循环。
 
-根渲染 `role="combobox"` 语义并管理 `aria-expanded`、`aria-activedescendant`，选中项对屏幕阅读器可读。
+根渲染 `role="combobox"` 语义并管理 `aria-expanded`、`aria-activedescendant`，选中项对屏幕阅读器可读。设置 `virtualFocus` 后，列表打开期间焦点会留在触发器上（类似原生 `<select>`），方向键、`Home`、`End` 与键入移动高亮，`Tab` 关闭列表并继续移动（列表内如有搜索输入框仍会获得焦点）。
 
 ## 相关组件
 

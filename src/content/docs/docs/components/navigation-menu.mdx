@@ -78,13 +78,13 @@ function Example() {
 
 ## 链接与当前页
 
-`NavigationMenuLink` 渲染锚点，用 `render={<Link to="/pricing" />}` 换成路由链接；路由拦截了默认跳转也会照常关闭菜单。`current` 标记当前页，输出 `aria-current="page"` 与 `data-current`。`NavigationMenuLinkIcon` 放在链接文字前，屏幕阅读器跳过它；指向性图标（箭头等）加 `mirror` 在 RTL 下水平翻转。纯图标链接要自带 `aria-label`。列表带 `data-has-icons`、链接带 `data-has-icon`，便于无图标项对齐。
+`NavigationMenuLink` 渲染锚点，用 `render={<Link to="/pricing" />}` 换成路由链接；路由拦截了默认跳转也会照常关闭菜单。顶层 `NavigationMenuItem` 也可以同时放一个 `NavigationMenuLink` 和一个小 `NavigationMenuTrigger`（记得给纯图标触发器加 `aria-label`），让链接直接跳转栏目页、触发器负责展开面板。`current` 标记当前页，输出 `aria-current="page"` 与 `data-current`。`NavigationMenuLinkIcon` 放在链接文字前，屏幕阅读器跳过它；指向性图标（箭头等）加 `mirror` 在 RTL 下水平翻转。纯图标链接要自带 `aria-label`。列表带 `data-has-icons`、链接带 `data-has-icon`，便于无图标项对齐。
 
 ## 受控与指示器
 
 `value` 加 `onValueChange(value, details)` 接管打开项，`null` 表示全部关闭。`details.reason` 有 `trigger-hover`、`trigger-press`、`escape-key`、`outside-press`、`focus-out`、`link-press`、`find-in-page`、`parent-close`、`imperative` 等，`details.cancel()` 可拦截。`onOpenChangeComplete(open)` 在开合动画结束后运行，项之间切换不算开合。`createNavigationMenuController()` 创建的控制器提供 `getValue / setValue / isOpen / close / focus`。
 
-`NavigationMenuIndicator` 是可选的装饰条：面板打开时停在触发器下方，全部关闭时停在当前页链接下方，屏幕阅读器跳过它。位置由 `--active-item-left / right / top / bottom / width / height` 给出，配合 `data-visible` 控制显隐。
+`NavigationMenuIndicator` 是可选的装饰条：面板打开时停在触发器下方，全部关闭时停在当前页链接下方，屏幕阅读器跳过它。传 `followHover` 后会跟随指针悬停的顶层触发器或链接，离开列表后回到原位。位置由 `--active-item-left / right / top / bottom / width / height` 给出，配合 `data-visible` 控制显隐。
 
 ## 样式与状态
 
@@ -133,7 +133,7 @@ function Example() {
 | `controller` | `object` | 用 `createNavigationMenuController()` 创建。 |
 | `container` | `DocumentFragment \| Element \| null` | 弹层改渲染进指定容器，如 iframe 或 shadow root。 |
 
-`NavigationMenuContent` 另有 `keepMounted`、`hiddenUntilFound` 与定位 props；`NavigationMenuLink` 有 `current`、`closeOnSelect`；`NavigationMenuTrigger` 有 `disabled`。
+`NavigationMenuContent` 另有 `keepMounted`、`hiddenUntilFound` 与定位 props；`NavigationMenuLink` 有 `current`、`closeOnSelect`；`NavigationMenuTrigger` 有 `disabled`；`NavigationMenuIndicator` 有 `followHover`。
 
 ## 键盘与无障碍
 

@@ -88,10 +88,14 @@ const result = await agent.act({
 对[选择器](/docs/components/select)、[组合框](/docs/components/combobox)这类有选项的组件，用带 `within` 的 `query` 列出可选值：
 
 ```ts
-const [region] = await agent.query({ within: "Region", text: "Europe" });
+const found = await agent.query({ within: "Region", text: "Europe" });
+if ("error" in found) {
+  throw new Error(found.error);
+}
+const [region] = found;
 ```
 
-`region.items` 含至多 50 个匹配选项（各有 `value` 与 `label`），`region.more` 说明超出多少。省略 `text` 列出前 50 个。视组件如何提供选项，桥可能短暂打开它来读取。
+页面上没有名为 **Region** 的组件时，`query` 返回 `{ error }`。否则 `region.items` 含至多 50 个匹配选项（各有 `value` 与 `label`），`region.more` 说明超出多少。省略 `text` 列出前 50 个，传 `from: 50` 读取下 50 个。`query()` 默认不打开关闭的列表，除非显式传 `closed: true`；若列表只在打开时渲染选项，`items` 为空并在 `note` 中说明。
 
 `query` 也能在不列出整页的情况下找组件：`agent.query({ text: "Europe" })` 返回标签或行文本含该词的组件，以及选项匹配的列表（选项附在其下）。`kind` 可限定一种，如 `"select"`。
 

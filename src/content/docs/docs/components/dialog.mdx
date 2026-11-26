@@ -142,7 +142,7 @@ function Example() {
 | `persistentElements` | `(string \| Element)[] \| (() => Element[])` | 模态期间保持可用的页面元素。 |
 | `controller` | `PopupController` | 用 `createDialogController()` 创建。 |
 
-`DialogContent` 另有 `initialFocus`（打开时焦点去向）、`finalFocus`（关闭后焦点去向）、`keepMounted`、`container`；`DialogClose` 有 `value` 与 `action`（返回 Promise 时保持打开直到完成）。
+`DialogContent` 另有 `initialFocus`（打开时焦点去向）、`finalFocus`（关闭后焦点去向）、`inline`（将内容与背板留在当前容器内而非顶层，适合应用预览等局部框架，建议搭配 `modal="trap-focus"`）、`keepMounted`、`container`；`DialogClose` 有 `value` 与 `action`（返回 Promise 时保持打开直到完成）。
 
 ## 键盘与无障碍
 

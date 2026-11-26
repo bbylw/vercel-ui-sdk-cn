@@ -91,7 +91,7 @@ import { withSource } from "@ui-sdk/react/observe";
 
 ## 渲染成链接
 
-给 `render` 传一个 `<a>`，它保留 `href` 与链接语义，包括在新标签页打开。禁用的链接不能导航，也离开 Tab 序列。
+给 `render` 传一个 `<a>` 或路由链接（如 Next.js 的 `<Link href="/settings" />`），它保留 `href` 与链接语义，包括在新标签页打开。按钮的点击处理器会先执行，禁用或等待态时会阻止路由跳转。禁用的链接不能导航，也离开 Tab 序列。
 
 ```tsx
 <Button render={<a href="/docs/getting-started/installation" />}>开始使用</Button>

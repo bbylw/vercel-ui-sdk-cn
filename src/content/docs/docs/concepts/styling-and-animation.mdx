@@ -26,6 +26,8 @@ ui-sdk 组件不渲染样式。它们输出稳定的 `data-slot` 标识和一组
 
 可选默认外观在 `@layer ui-sdk`。在全局样式顶部声明 `@layer ui-sdk;`（Tailwind 项目放在 `@import "tailwindcss"` 之前），你的未分层样式自然覆盖它。
 
+同一层会自动去掉浏览器对 Popover、Dialog、Drawer、Tooltip 和 Hover Card 内容的默认边框、内边距和背景；而 Menu、Select、Combobox 和 Date Picker 内容保留浏览器默认值，请自行设置 `border`、`padding` 和 `background`（引入 `@ui-sdk/core/web.css` 时已处理）。
+
 ## 入场与退场
 
 弹出层部件用两个属性标记动画的两端：
@@ -45,7 +47,7 @@ ui-sdk 组件不渲染样式。它们输出稳定的 `data-slot` 标识和一组
 }
 ```
 
-需要由动画库驱动退场时，给内容传 `keepMounted`，让部件关闭后仍留在页面上（隐藏），由你的库接管退出动画。
+由脚本启动的退场动画同样会被等待，只要它在关闭弹出层的同一个任务中启动（例如在打开状态变更回调里）；而在 effect 或 observer 中延后启动的动画不会被等待。需要由动画库驱动退场时，也可以给内容传 `keepMounted`，让部件关闭后仍留在页面上（隐藏）。
 
 <Aside type="tip" title="尊重 reduced motion">
 在 `@media (prefers-reduced-motion: reduce)` 里把过渡与动画关掉，或缩短到近乎即时。行为（焦点、关闭、ARIA）不受影响。

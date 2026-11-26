@@ -72,7 +72,7 @@ function Example() {
 />
 ```
 
-内置原因为 `file-type`、`file-too-large`、`file-too-small`、`too-many-files`。再加 `validate` 做自定义检查：返回原因字符串（如 `"duplicate"`）即拒绝，返回 `null` 即接受；它在内置类型与大小检查之后运行，原因同样进入 `onReject`。服务器端也要再校验一次。
+内置原因为 `file-type`、`file-too-large`、`file-too-small`、`too-many-files`。再加 `validate` 做自定义检查：返回原因字符串（如 `"duplicate"`）即拒绝，返回 `null` 即接受；第二个参数的 `accepted` 包含同一次拖放/选择中此前已接受的文件，方便一次性检出同批次里的重名文件。它在内置类型与大小检查之后运行，原因同样进入 `onReject`。服务器端也要再校验一次。
 
 ## 拖放、粘贴与整页接收
 
@@ -165,7 +165,7 @@ const [files, setFiles] = React.useState<File[]>([]);
 - `accept`（`string | readonly string[]`）：接受的 MIME 类型、通配符与扩展名，缺省接受任意文件。
 - `multiple`（`boolean`）：持有多个文件，新文件加入已有列表；缺省时新文件替换旧文件。
 - `maxFiles`（`number`）、`minSize` / `maxSize`（`number`，字节）：数量与大小上限/下限。
-- `validate`（`(file: File) => string | null | undefined | void`）：自定义检查，返回原因即拒绝。
+- `validate`（`(file: File, context: { accepted: readonly File[] }) => string | null | undefined | void`）：自定义检查，返回原因即拒绝。
 - `value` / `defaultValue`（`File[]`）：受控值与非受控初值（重置回到它）。
 - `onValueChange`（`(value: File[], details) => void`）：增删文件时调用，`details.cancel()` 可拦截。
 - `onReject`（`(rejected: FileRejection[], details) => void`）：文件未通过检查时调用，即便没有任何文件被接受。

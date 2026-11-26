@@ -145,6 +145,7 @@ const [page, setPage] = React.useState(1);
 | `siblings` | `number` | 当前页两侧各显示的页数，默认 1。 |
 | `boundaries` | `number` | 两端固定显示的页数，默认 1。 |
 | `getHref` | `(page) => string` | 页码对应的 URL，传入后部件渲染为链接。 |
+| `disabled` | `boolean` | 禁用所有页码与步进按钮（如加载中），控制器仍可翻页。 |
 | `controller` | `object` | 用 `createPaginationController()` 创建。 |
 
 `PaginationLink` 必填 `page`；其余部件没有专属 props。

@@ -55,7 +55,7 @@ function Example() {
 
 ## 表单与未保存内容
 
-普通表单可以先保存再关闭：焦点从第一个字段开始，任务结束后回到触发器。`method="dialog"` 的表单提交即关闭，并把提交按钮的 `value` 作为 `returnValue` 返回。
+普通表单可以先保存再关闭：焦点从第一个字段开始，任务结束后回到触发器。`method="dialog"` 的表单提交即关闭，并把提交按钮的 `value` 作为 `returnValue` 返回。如果弹出框位于另一个表单内，传 `container` 把它移出外层表单，避免嵌套 `<form>`。
 
 有未保存内容时把 `dismissible` 设为 `false`：Escape 与外部点击不再关闭，而是触发 `onDismissAttempt`，可以在那里询问「放弃修改？」；焦点离开会被静默拒绝。触发器、Close 部件与控制器始终能关闭。
 
@@ -73,7 +73,7 @@ function Example() {
 
 ## 定位、箭头与锚点
 
-`side` 选择打开方向（默认 `bottom`），`align` 沿触发器对齐 `start` / `center` / `end`；空间不足时翻转或平移，`data-side` 与 `data-align` 报告实际落点。`sideOffset` 是与触发器的间距（默认 4px），`alignOffset` 沿触发器偏移，`collisionPadding` 是与窗口边缘保留的距离。`anchor` 可改为相对其他元素、选择器、`{ x, y }` 点或任何带 `getBoundingClientRect()` 的对象定位，锚点移动时会重新读取。
+`side` 选择打开方向（默认 `bottom`），`align` 沿触发器对齐 `start` / `center` / `end`；空间不足时翻转或平移，`data-side` 与 `data-align` 报告实际落点。`sideOffset` 是与触发器的间距（默认 4px），`alignOffset` 沿触发器偏移，`collisionPadding` 是与窗口边缘保留的距离。`anchor` 可改为相对其他元素、选择器、`{ x, y }` 点或任何带 `getBoundingClientRect()` 的对象定位，锚点移动时会重新读取；若锚点在弹出框打开期间停止渲染（例如被响应式断点隐藏），弹出框会以 `anchor-hidden` 原因关闭。
 
 ```tsx
 <PopoverContent side="top" align="start" sideOffset={10} arrowPadding={12}>
@@ -89,7 +89,7 @@ function Example() {
 
 `modal` 控制弹出框与页面的关系：默认 `false`，页面照常可用，焦点离开即关闭；`"trap-focus"` 把 Tab 锁在内部但页面仍可滚动、点击；`true` 还会让页面其余部分 inert 并锁定滚动。`initialFocus` 选择首个聚焦元素（`"none"` 表示不动焦点），`finalFocus` 控制关闭后焦点去向。
 
-`openOnHover` 在保留点击、键盘与触摸激活的同时增加悬停打开，`delay` 与 `closeDelay` 控制开合前的停顿；指针可以穿过空隙进入内容继续交互。悬停打开不移动焦点，触摸打开聚焦面板本身以免弹出软键盘。
+`openOnHover` 在保留点击、键盘与触摸激活的同时增加悬停打开，`delay` 与 `closeDelay` 控制开合前的停顿；指针可以穿过空隙进入内容继续交互。当另一个弹出框或悬停卡片通过悬停打开时，当前弹出框会自动关闭（除非对方嵌套在它内部），让一排悬停触发器同一时刻只显示一个。悬停打开不移动焦点，触摸打开聚焦面板本身以免弹出软键盘（除非你显式设置了 `initialFocus`）。
 
 ```tsx
 <Popover modal="trap-focus" openOnHover delay={200} closeDelay={150}>
@@ -152,7 +152,7 @@ const editor = createPopoverController<Member>();
 | `controller` | `PopupController` | 用 `createPopoverController()` 创建，连接外部触发器。 |
 | `container` | `Element \| DocumentFragment \| null` | 把弹出层渲染到指定元素而非就地。 |
 
-`PopoverTrigger` 另有 `disabled`、`focusableWhenDisabled`、`payload`、`shortcut`、`controller`；`PopoverContent` 有 `side`、`align`、`sideOffset`、`alignOffset`、`collisionPadding`、`arrowPadding`、`anchor`、`initialFocus`、`finalFocus`、`keepMounted`、`container`；`PopoverShortcut` 有 `shortcut`。
+`PopoverTrigger` 另有 `disabled`、`focusableWhenDisabled`、`payload`、`shortcut`、`controller`；`PopoverContent` 有 `side`、`align`、`sideOffset`、`alignOffset`、`collisionPadding`、`arrowPadding`、`anchor`、`inline`（就地渲染在父容器布局与层叠内，不用顶层与定位）、`initialFocus`、`finalFocus`、`keepMounted`、`container`；`PopoverShortcut` 有 `shortcut`。
 
 ## 键盘与无障碍
 

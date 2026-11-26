@@ -46,7 +46,7 @@ const [checked, setChecked] = React.useState<CheckedState>(true);
 />;
 ```
 
-`defaultChecked` 提供重置目标值，回调收到 `true` 且 `details.reason` 为 `"reset"`。仅当重置请求的值与当前不同才触发回调；已经在默认值上则不触发。参见[状态与事件](/docs/concepts/state-and-events)。
+`defaultChecked` 提供重置目标值，回调收到 `true` 且 `details.reason` 为 `"reset"`。仅当重置请求的值与当前不同才触发回调；已经在默认值上则不触发。如果不传 `defaultChecked`，表单重置会保持受控复选框不变，确保你的状态始终是唯一数据源。参见[状态与事件](/docs/concepts/state-and-events)。
 
 ## 标注与校验字段
 

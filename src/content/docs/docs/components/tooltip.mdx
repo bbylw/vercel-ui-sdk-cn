@@ -23,7 +23,7 @@ Tooltip
     └── TooltipShortcut
 ```
 
-箭头与快捷键可选。内容具有 `tooltip` 角色，从一开始就隐藏在页面中，因此焦点到达前就能为触发器命名或描述：没有自身名称的触发器（如纯图标按钮）被命名，其余被描述，`type="label"` / `type="description"` 可覆盖这个判断。提示不可聚焦，里面放链接或按钮无法到达，交互内容请改用弹出框或悬停卡片。
+箭头与快捷键可选。内容具有 `tooltip` 角色，从一开始就隐藏在页面中，因此焦点到达前就能为触发器命名或描述：没有自身名称的触发器（如纯图标按钮）被命名，其余被描述，`type="label"` / `type="description"` 可覆盖这个判断（自动判断在浏览器中运行，纯图标触发器若需在服务端首屏 HTML 就被命名，请显式传 `type="label"`）。提示不可聚焦，里面放链接或按钮无法到达，交互内容请改用弹出框或悬停卡片。
 
 ## 用法
 
@@ -83,7 +83,7 @@ function Example() {
 
 ## 多触发器共享一个提示
 
-工具栏、图表或长列表可以共享一条提示：把触发器与提示连到同一个 `createTooltipController<Payload>()`，触发器可以在页面任何位置，各自传 `payload`，内容从 `state.payload` 读取（首次打开前就会渲染，要处理 `undefined`）。只有打开提示的触发器被它描述，所以每个触发器要有自己的名称（如 `aria-label`）。`controller.open({ payload, anchor })` 可从代码打开（例如引导教程的一步），`onPayloadChange` 报告每次载荷变化。
+工具栏、图表或长列表可以共享一条提示：把触发器与提示连到同一个 `createTooltipController<Payload>()`，触发器可以在页面任何位置，各自传 `payload`，内容从 `state.payload` 读取（首次打开前就会渲染，要处理 `undefined`）。只有打开提示的触发器被它描述，所以每个触发器要有自己的名称（如 `aria-label`）。`controller.open({ payload, anchor })` 可从代码打开（例如引导教程的一步），`onPayloadChange` 报告每次载荷变化。另一个触发器接管已打开的提示时，提示会移动到新位置；给内容的 `transition` 加上 `left` 和 `top` 即可平滑滑动过去，且首次打开定位不触发过渡，不会从角落飞入。
 
 ```tsx
 const tip = createTooltipController<string>();

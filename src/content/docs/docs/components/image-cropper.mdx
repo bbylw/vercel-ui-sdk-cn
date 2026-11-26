@@ -13,15 +13,15 @@ sidebar:
 ImageCropper
 ├── ImageCropperViewport
 │   ├── ImageCropperImage
-│   └── ImageCropperSelection
-│       ├── ImageCropperGrid
-│       └── ImageCropperHandle
+│   ├── ImageCropperSelection
+│   │   └── ImageCropperGrid
+│   └── ImageCropperHandle
 ├── ImageCropperZoom
 ├── ImageCropperRotate
 └── ImageCropperFlip
 ```
 
-`ImageCropper` 持有裁剪与图片 `src`，是包住各部件的组。`ImageCropperViewport` 是图片显示的区域，给它尺寸，其内边距让图片不贴边。`ImageCropperImage` 是被旋转、翻转的图片，给它 `alt`。`ImageCropperSelection` 把裁剪框显示在图片上，是一个可拖动或用方向键移动的滑块。`ImageCropperGrid` 在选区上画三分线，供你设置样式。`ImageCropperHandle` 从某条边或角缩放选区，由 `position` 指定（如 `"se"` 为右下角）。`ImageCropperZoom` 是从 1（最大裁剪）到 `maxZoom` 的范围输入，`ImageCropperRotate` 顺时针转四分之一圈，`ImageCropperFlip` 左右镜像（`direction="vertical"` 则上下）。视口、图片与选区必需，其余可选。
+`ImageCropper` 持有裁剪与图片 `src`，是包住各部件的组。`ImageCropperViewport` 是图片显示的区域，给它尺寸，其内边距让图片不贴边。`ImageCropperImage` 是被旋转、翻转的图片，给它 `alt`。`ImageCropperSelection` 把裁剪框显示在图片上，是一个可拖动或用方向键移动的滑块。`ImageCropperGrid` 在选区上画三分线，供你设置样式。`ImageCropperHandle` 从某条边或角缩放选区，由 `position` 指定（如 `"se"` 为右下角）；它应放在 `ImageCropperSelection` 旁边而非内部，自动定位到选区对应的边或角。`ImageCropperZoom` 是从 1（最大裁剪）到 `maxZoom` 的范围输入，`ImageCropperRotate` 顺时针转四分之一圈，`ImageCropperFlip` 左右镜像（`direction="vertical"` 则上下）。视口、图片与选区必需，其余可选。
 
 ## 用法
 
@@ -41,10 +41,9 @@ function CoverPhoto({ src }: { src: string }) {
     <ImageCropper aria-label="封面照片" src={src} aspectRatio={3}>
       <ImageCropperViewport>
         <ImageCropperImage alt="你的封面照片" />
-        <ImageCropperSelection>
-          <ImageCropperHandle position="nw" />
-          <ImageCropperHandle position="se" />
-        </ImageCropperSelection>
+        <ImageCropperSelection />
+        <ImageCropperHandle position="nw" />
+        <ImageCropperHandle position="se" />
       </ImageCropperViewport>
     </ImageCropper>
   );
@@ -128,7 +127,7 @@ const [controller] = React.useState(() => createImageCropperController());
 
 ## 样式与状态
 
-部件无样式，只保留必需定位：视口是 `position: relative` 且 `overflow: hidden`，图片与选区以像素内联样式定位。给视口尺寸、给角柄尺寸并放到选区对应的边或角。`box` 视口要容纳整图，把它的 `aspect-ratio` 设为 `--image-cropper-aspect-ratio`；选区上的大 `box-shadow` 压暗选区外的图像；网格仅在 `data-dragging` 时显示。各部件带 `data-mode`（`box` / `frame`）、`data-shape`（`rectangle` / `circle`）、`data-loading`、`data-disabled`、`data-error`，可拖动者还带 `data-dragging`；角柄带 `data-position`，翻转按钮带 `data-direction`：
+部件无样式，只保留必需定位：视口是 `position: relative` 且 `overflow: hidden`，图片、选区与每个角柄均以像素内联样式定位。角柄的位置就是其所在边或角的坐标点，因此给角柄定好尺寸并用 `translate: -50% -50%` 居中即可；同时记得给视口定尺寸。`box` 视口要容纳整图，把它的 `aspect-ratio` 设为 `--image-cropper-aspect-ratio`；选区上的大 `box-shadow` 压暗选区外的图像；网格仅在 `data-dragging` 时显示。各部件带 `data-mode`（`box` / `frame`）、`data-shape`（`rectangle` / `circle`）、`data-loading`、`data-disabled`、`data-error`，可拖动者还带 `data-dragging`；角柄带 `data-position`，翻转按钮带 `data-direction`：
 
 ```css
 [data-slot="image-cropper-viewport"] {

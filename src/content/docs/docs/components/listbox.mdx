@@ -66,7 +66,7 @@ function Example() {
 
 ## 激活方式
 
-`activation` 决定选择是否跟随焦点。单选列表默认 `"automatic"`：方向键、`Home`、`End` 与键入移动到哪项就选中哪项。多选列表设 `activation="automatic"` 后像文件列表：点击或方向键替换选择，`Ctrl/Cmd` 追加，`Ctrl/Cmd` + 方向键只移动焦点不选择（触摸与屏幕阅读器按下则切换，因为没有修饰键）。设 `activation="manual"` 可只浏览不选择，由 `Space`、`Enter` 或点击来选中焦点项：
+`activation` 决定选择是否跟随焦点。单选列表默认 `"automatic"`：方向键、`Page Up` / `Page Down`（每次移动 10 项并停在两端）、`Home`、`End` 与键入移动到哪项就选中哪项。多选列表设 `activation="automatic"` 后像文件列表：点击或方向键替换选择，`Ctrl/Cmd` 追加，`Ctrl/Cmd` + 方向键只移动焦点不选择（触摸与屏幕阅读器按下则切换，因为没有修饰键）。设 `activation="manual"` 可只浏览不选择，由 `Space`、`Enter` 或点击来选中焦点项：
 
 ```tsx
 <Listbox activation="manual" aria-label="框架">
@@ -116,7 +116,7 @@ function Example() {
 - `multiple`（`boolean`）：允许多选，`Shift` 选范围，`Ctrl/Cmd` + `A` 全选。
 - `activation`（`"automatic" | "manual"`）：选择是否跟随焦点。
 - `deselectable`（`boolean`）：单选时再次点击已选项是否清空。
-- `orientation`（`"horizontal" | "vertical"`）、`loop`（`boolean`）、`keepInView`（`boolean`）。
+- `orientation`（`"horizontal" | "vertical"`）、`loop`（`boolean`）、`keepInView`（`boolean`）、`virtualFocus`（`boolean`，将焦点留在列表本身并用 `aria-activedescendant` 指向高亮项）。
 - `items`（`ListData<T>`）、`itemToValue`、`isItemEqualToValue`、`onHighlight`。
 - `name` / `required` / `disabled` / `readOnly`：表单提交与可用性。
 - `controller`（`object`）：用 `createListboxController()` 创建。
@@ -125,7 +125,7 @@ function Example() {
 
 ## 键盘与无障碍
 
-遵循 WAI-ARIA listbox 模式，多选支持其两种键盘模型。选项获得真实焦点，整个列表是一个 roving tab stop：`Tab` 回到上次聚焦的选项，否则落到首个选中或启用项；因为选项获得真实 DOM 焦点，`focus-visible` 直接可用。根会把焦点转进选项（包括点击字段标签或列表内边距时），`Escape` 仍留给外层对话框。
+遵循 WAI-ARIA listbox 模式，多选支持其两种键盘模型。选项获得真实焦点，整个列表是一个 roving tab stop：`Tab` 回到上次聚焦的选项，否则落到首个选中或启用项；因为选项获得真实 DOM 焦点，`focus-visible` 直接可用。设置 `virtualFocus` 后，列表本身是 Tab 停靠点并保持焦点，由 `aria-activedescendant` 指向当前 `[data-highlighted]` 选项。根会把焦点转进选项（包括点击字段标签或列表内边距时），`Escape` 仍留给外层对话框。
 
 - 单选：方向键移动焦点且选择跟随，`Home` / `End` 跳到首尾，键入定位并选中以该字符开头的项；`Escape` 不改变选择。
 - 多选（默认）：点击与 `Space` 切换，方向键只移动焦点，`Shift` 选范围，`Ctrl/Cmd` + `A` 全选再清空，键入只移动焦点。

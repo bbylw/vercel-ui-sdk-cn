@@ -77,7 +77,11 @@ function Example() {
 
 ## 循环与对齐
 
-`loop` 让末页的下一页回到首页，反向滑动同样环绕。静止时幻灯片用 CSS `order` 轮换到两端，DOM 顺序不变，屏幕阅读器和 `Tab` 仍按原顺序走。前提是内容行间距均匀，且当前页两侧各留得下一页幻灯片，否则末页会滚回首页而不是环绕。`align` 控制页在视口内靠 `start`（默认）、`center` 还是 `end` 对齐，居中的窄幻灯片会让邻页露出边缘。`orientation="vertical"` 改为纵向滚动，记得给视口高度。`skipSnaps` 允许一次跨过多个吸附点，`dragFree` 让拖拽松手后停在任意位置而不吸附，`drag={false}` 关闭指针拖拽。
+`loop` 让末页的下一页回到首页，反向滑动同样环绕。静止时幻灯片用 CSS `order` 轮换到两端，DOM 顺序不变，屏幕阅读器和 `Tab` 仍按原顺序走。前提是内容行间距均匀，且当前页两侧各留得下一页幻灯片，否则末页会滚回首页而不是环绕。若要移动卡片（例如离开时滑走），请对幻灯片内部的子元素应用变换，并给幻灯片设 `overflow: clip`，避免超出幻灯片的内容影响滚动测量导致循环错位。`align` 控制页在视口内靠 `start`（默认）、`center` 还是 `end` 对齐，居中的窄幻灯片会让邻页露出边缘，点击边缘露出的幻灯片会直接翻到该页。`orientation="vertical"` 改为纵向滚动，记得给视口高度。`skipSnaps` 允许一次跨过多个吸附点，`dragFree` 让拖拽松手后停在任意位置而不吸附，`drag={false}` 关闭指针拖拽。
+
+## 关闭轮播
+
+`disabled` 可暂时关闭轮播（例如在宽屏上将同一组幻灯片改排为网格）：各部件移除角色、幻灯片标签与内联样式，所有幻灯片保持可访问，视口停止键盘与滑动分页，上一页 / 下一页、指示器和播放按钮隐藏；重新开启后会再次测量并回到当前页。
 
 ## 自动播放
 
@@ -103,13 +107,13 @@ function Example() {
 
 `page` 加 `onPageChange(page, details)` 接管当前页，`details.reason` 有 `previous-press`、`next-press`、`item-press`、`list-navigation`、`swipe`、`scroll`、`timeout`、`content-resize`、`imperative`；调用 `details.cancel()` 取消变更，幻灯片弹回原页。`onPageChangeComplete(page)` 在滑动停稳后运行一次，适合在这里加载下一页图片等会卡顿的工作。
 
-根上的 `--carousel-progress` 每帧更新滚动进度（首页 0，末页 1，`loop` 时循环往返），不触发重渲染，进度条可以纯 CSS 跟随。`createCarouselController()`（来自 `@ui-sdk/react/carousel`）创建控制器传给 `controller`，提供 `getPage / getPageCount / setPage / next / previous / canNext / canPrevious / getProgress / isPlaying / setPlaying / play / pause`。`CarouselPrevious`、`CarouselNext`、`CarouselIndicatorGroup`、`CarouselPlayToggle` 也各自接受 `controller`，可以从轮播外部驱动它。参见[控制器](/docs/concepts/controllers)。
+根上的 `--carousel-progress` 每帧更新滚动进度（首页 0，末页 1，`loop` 时循环往返），不触发重渲染，进度条可以纯 CSS 跟随。每张幻灯片另有各自的 `--carousel-item-progress`（停在当前页时为 0，在前方一页时趋向 1，在后方一页时趋向 -1），可用 `var(--carousel-item-progress, 0)` 在纯 CSS 中做淡入、缩放或倾斜效果。`createCarouselController()`（来自 `@ui-sdk/react/carousel`）创建控制器传给 `controller`，提供 `getPage / getPageCount / setPage / next / previous / canNext / canPrevious / getProgress / isPlaying / setPlaying / play / pause`。`CarouselPrevious`、`CarouselNext`、`CarouselIndicatorGroup`、`CarouselPlayToggle` 也各自接受 `controller`，可以从轮播外部驱动它。参见[控制器](/docs/concepts/controllers)。
 
 ## 样式与状态
 
 各部件带 `data-slot`：`carousel`、`carousel-viewport`、`carousel-content`、`carousel-item`、`carousel-previous`、`carousel-next`、`carousel-indicator-group`、`carousel-indicator`、`carousel-play-toggle`。根与播放按钮带 `data-playing` / `data-paused`，视口带 `data-dragging`，幻灯片带 `data-active`（属于当前页）与 `data-in-view`（至少一半可见），上一页 / 下一页到头时带 `data-disabled`（仍可聚焦，报告 `aria-disabled`），指示器带 `data-selected`，根与相关部件带 `data-orientation`。
 
-幻灯片宽度用 flex-basis 控制，多张一页时把内容的 gap 从基准里减掉：
+幻灯片宽度用 flex-basis 控制，多张一页时把内容的 gap 从基准里减掉；若想改用网格布局，在 `CarouselContent` 上设置 `--carousel-display: grid`：
 
 ```css
 [data-slot="carousel-content"] {
@@ -147,6 +151,7 @@ function Example() {
 | `playing` / `defaultPlaying` | `boolean` | 自动播放的受控与非受控状态。 |
 | `interval` | `number` | 每页停留毫秒数，默认 5000。 |
 | `skipSnaps` / `dragFree` / `drag` | `boolean` | 跨吸附点、自由停靠、指针拖拽开关。 |
+| `disabled` | `boolean` | 暂时关闭轮播行为并隐藏导航控件，适合响应式切回网格。 |
 | `controller` | `object` | 用 `createCarouselController()` 创建。 |
 
 ## 键盘与无障碍

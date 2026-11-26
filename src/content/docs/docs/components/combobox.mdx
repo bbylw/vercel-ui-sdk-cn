@@ -115,7 +115,7 @@ function Example() {
 
 ## 过滤、分组与异步
 
-`filter` 控制键入如何收窄列表：`"contains"`、`"startsWith"`、自定义函数（数值结果还用于排序），或 `false` 保留全部（服务端已过滤）。把整套选项作为 `items` 传入即由组件渲染并过滤，`emptyItems` 在输入为空时改显示最近选择；分组用 `{ type: "group", label, items }` 或 `ComboboxGroup` / `ComboboxGroupLabel`。`autoHighlight` 键入时高亮第一条匹配（`"always"` 还在打开时高亮已选或首项）。异步搜索用 `status` 驱动 `ComboboxStatus` 与 `ComboboxEmpty`，`onLoadMore` 在到达最后一项时加载下一页，`announcement` 自定义屏幕阅读器播报。
+`filter` 控制键入如何收窄列表：`"contains"`、`"startsWith"`、自定义函数（数值结果还用于排序），或 `false` 保留全部（服务端已过滤）。把整套选项作为 `items` 传入即由组件渲染并过滤，`emptyItems` 在输入为空时改显示最近选择；分组用 `{ type: "group", label, items }` 或 `ComboboxGroup` / `ComboboxGroupLabel`。`autoHighlight` 键入时高亮第一条匹配（`"always"` 还在打开时高亮已选或首项；`"selected"` 仅在打开时高亮已选项，未选中时不高亮）。异步搜索用 `status` 驱动 `ComboboxStatus` 与 `ComboboxEmpty`，`onLoadMore` 在到达最后一项时加载下一页，`announcement` 自定义屏幕阅读器播报。
 
 ## 受控与控制器
 
@@ -154,7 +154,7 @@ function Example() {
 - `query` / `defaultQuery` / `onQueryChange`（`string`）：输入框文本（查询）。
 - `open` / `defaultOpen` / `onOpenChange`：列表开合。
 - `items` / `emptyItems`（`ListData<T>`）、`filter`（`ListFilter<T>`）：选项数据与过滤。
-- `maxSelected`（`number`）、`keepQuery`（`boolean`）、`autoHighlight`（`"always" | boolean`）、`allowCustomValue`（`boolean`）。
+- `maxSelected`（`number`）、`keepQuery`（`boolean`）、`autoHighlight`（`"always" | "selected" | boolean`）、`allowCustomValue`（`boolean`）。
 - `itemToValue` / `itemToLabel` / `isItemEqualToValue`：对象值的标识、标签与相等比较。
 - `status`、`onLoadMore`、`announcement`、`onHighlight`：异步与播报。
 - `name` / `required` / `disabled` / `readOnly`：表单提交与可用性。

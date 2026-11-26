@@ -63,7 +63,7 @@ const agent = createAgent({
 });
 ```
 
-人说否则步骤失败。这个标记覆盖它的元素及内部一切、对任何动作生效：放在表单或 section 上覆盖其中每个控件，或放在对话框内容上覆盖里面的按钮（无论对话框渲染在哪）。
+人说否则步骤失败。注意：如果 `allow` 没检查 `step.confirm` 就直接返回 `true`，相当于替人同意了——在每个 `allow`（包括传给 `registerTools` 的）里都要检查它。这个标记覆盖它的元素及内部一切、对任何动作生效：放在表单或 section 上覆盖其中每个控件，放在对话框内容上覆盖里面的按钮，也可放在标签页、折叠面板触发器或可折叠区域上，在人同意前保持关闭。
 
 ## 对智能体隐藏部分页面
 
@@ -85,11 +85,11 @@ const agent = createAgent({
 </Field>
 ```
 
-`data-agent-hidden` 内的变更仍到达你的观察日志，而 `agent.subscribe` 保持安静。秘密值不进 `snapshot`、`act` 结果与变更事件，字段的错误文本也读作 `"[redacted]"`。密码、卡号、一次性验证码字段无需标记即按秘密处理。开发时拼错的标记（如 `data-agent-confim`）会记录一条警告并指出本意的名字。
+`data-agent-hidden` 内的变更仍到达你的观察日志，而 `agent.subscribe` 保持安静；其中的标题也不会为组件或区域命名。秘密值不进 `snapshot`、`act` 结果与变更事件，字段的错误文本也读作 `"[redacted]"`，且对秘密字段的 `set` 不会与当前值比较，避免智能体猜测探测。密码、卡号、一次性验证码字段无需标记即按秘密处理；用 CSS 隐藏、`hidden`、关闭的 `<details>` 或 `aria-hidden="true"` 的组件无需标记即不可见，`inert` 区域内的组件则列为禁用。开发时拼错的标记（如 `data-agent-confim`）会记录一条警告并指出本意的名字。
 
 ## 取消值变更
 
-智能体的变更与人的变更走同一套回调。检查 `details.source` 区分它们，调用 `details.cancel()` 保留当前值。例如拒绝智能体选 Asia Pacific：
+智能体的变更与人的变更走同一套回调。检查 `details.source` 区分它们，调用 `details.cancel()` 保留当前值（对滑块或数字输入执行变更后，也会像拖拽结束一样调用一次 `onValueCommit`）。例如拒绝智能体选 Asia Pacific：
 
 ```tsx
 onValueChange={(value, details) => {
@@ -101,13 +101,13 @@ onValueChange={(value, details) => {
 
 你自己仍可选 Asia Pacific。去掉 `details.source === "agent"` 判断则规则适用于每次变更。
 
-取消值变更可能让 `act` 仍是 `ok: true` 但该步无变化。检查每步的 `changes` 与返回的 `values` 确认实际发生了什么。把值检查放在这些变更回调里：`setValue` 等动作直接调用组件 API，键盘或指针处理器里的检查不会运行。
+取消值变更会使该步失败，`act` 会在此处停止并报告值未变化。把值检查放在这些变更回调里：`setValue` 等动作直接调用组件 API，键盘或指针处理器里的检查不会运行。
 
 ## allow 覆盖什么
 
 `allow` 检查的是**动作**。组件及其动作仍在 `snapshot()` 里可见，智能体仍能用 `query()` 读选项。要让某区域完全不可见，用 `data-agent-hidden`。
 
-查找组件或其选项可能在请求的动作被检查前先打开一个 section 或弹出层，`query()` 也可能短暂打开弹出层读选项。需要拒绝这些开合时，用组件的 `onOpenChange` 或等价回调。
+查找组件时可能会先打开闭合的标签页或折叠区域；每一步都会作为独立动作（例如标签页的 `setValue` 或折叠面板的 `open`）先经过 `allow` 检查，再检查目标动作。
 
 <Aside type="tip" title="两层防线">
 allow 在动作运行前把关（适合「能不能做」），变更回调在值应用前把关（适合「这个值行不行」）。两者叠加：allow 决定智能体能否尝试，details.cancel() 决定具体值能否落地。重要操作再用 data-agent-confirm 强制人确认。

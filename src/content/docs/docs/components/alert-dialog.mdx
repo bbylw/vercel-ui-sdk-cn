@@ -63,7 +63,7 @@ function Example() {
 
 ## 异步操作
 
-给 Close 部件传 `action`，返回 Promise 时对话框保持打开直到完成：resolve 后以 `action` 原因关闭，reject 则保持打开并把错误放进该部件的 `error` 状态。运行期间部件带 `data-pending`、`aria-busy`、`aria-disabled`，其他关闭途径全部被挡住（控制器除外）。
+给 Close 部件传 `action`，返回 Promise 时对话框保持打开直到完成：resolve 后以 `action` 原因关闭，reject 则保持打开并把错误放进该部件的 `error` 状态。运行期间该按钮带 `data-pending`、`aria-busy`、`aria-disabled`，其余 Close 部件带 `aria-disabled` 与 `data-disabled`，其他关闭途径全部被挡住（控制器除外）。
 
 ```tsx
 <AlertDialog pendingAnnouncement="正在删除项目">
@@ -154,7 +154,7 @@ async function archive() {
 ## 键盘与无障碍
 
 - 触发器：`Enter` / `Space` 打开；`shortcut` 可从页面任何位置按下（如 `mod+shift+h`）。
-- 打开后焦点落在第一个 Close 部件上，所以把「取消」放在最前；触摸打开则聚焦内容本身，避免弹出软键盘。
+- 打开后焦点落在第一个 Close 部件上，所以把「取消」放在最前；触摸打开则聚焦内容本身，避免弹出软键盘（除非你显式设置了 `initialFocus`）。
 - `Tab` / `Shift+Tab` 在各答案间循环；`Escape` 关闭并把焦点还给触发器；点击外部永不关闭。
 
 内容使用 `alertdialog` 角色，页面其余部分 inert，屏幕阅读器播报标题与描述，遵循 WAI-ARIA alert dialog 模式。

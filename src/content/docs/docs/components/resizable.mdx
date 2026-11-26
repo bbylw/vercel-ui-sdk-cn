@@ -75,7 +75,7 @@ const session: ResizableStorage = {
 </Resizable>;
 ```
 
-自己管理存储时，在 `onLayoutCommit` 里保存：它只在一次交互结束（指针抬起、按键松开、面板折叠）时运行一次。
+自己管理存储时，在 `onLayoutCommit` 里保存：它只在一次交互结束（指针抬起、按键松开、面板折叠）时运行一次。拖拽期间按 `Escape` 会将面板恢复到拖拽前的尺寸，且不会触发提交。
 
 ## 受控与控制器
 

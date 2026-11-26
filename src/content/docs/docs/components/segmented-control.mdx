@@ -43,7 +43,7 @@ function Example() {
 
 ## 指示器
 
-`SegmentedControlIndicator` 测量选中项的位置与尺寸，写进自己的 CSS 变量；项或控件尺寸变化时重新测量，没有选中项时不产生盒子。把它放在控件内部，用变量画出滑动的背景：
+`SegmentedControlIndicator` 测量选中项的位置与尺寸，写进自己的 CSS 变量；项或控件尺寸变化时重新测量，没有选中项时不产生盒子。就位后它会获得 `data-visible`，此前（如服务端首屏）变量未设置，可在 `:not([data-visible])` 时隐藏。传 `followHover` 后，指示器会跟随指针悬停的项（跳过禁用项），移出后回到选中项。把它放在控件内部，用变量画出滑动的背景：
 
 ```css
 [data-slot="segmented-control"] {
@@ -64,9 +64,12 @@ function Example() {
   transition-property: top, left, width, height;
   transition-duration: 200ms;
 }
+[data-slot="segmented-control-indicator"][data-activation-direction="none"] {
+  transition: none;
+}
 ```
 
-另有 `--segmented-control-indicator-right` / `-bottom` 给出到控件右、下边缘的距离，RTL 布局用它们代替 left。
+在 `data-activation-direction="none"` 时跳过过渡，避免首次放置时滑入；之后它会标出切换方向（`left`、`right`、`up` 或 `down`）。另有 `--segmented-control-indicator-right` / `-bottom` 给出到控件右、下边缘的距离，RTL 布局用它们代替 left。
 
 ## 表单
 
@@ -141,7 +144,7 @@ const [view, setView] = React.useState<string | null>("list");
 | `orientation` | `"horizontal" \| "vertical"` | 选项排列方向，默认横向。 |
 | `controller` | `object` | 用 `createSegmentedControlController()` 创建。 |
 
-`SegmentedControlItem` 必填 `value`，另有 `disabled`；指示器没有专属 props。
+`SegmentedControlItem` 必填 `value`，另有 `disabled`；`SegmentedControlIndicator` 有 `followHover`。
 
 ## 键盘与无障碍
 

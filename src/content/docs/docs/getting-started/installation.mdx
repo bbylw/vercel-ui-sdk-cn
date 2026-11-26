@@ -27,23 +27,21 @@ ui-sdk 由两部分组成：`@ui-sdk/core` 提供与框架无关的行为（键�
 每个组件都有独立入口，例如 `@ui-sdk/react/select`。框架包没有根入口，不要从 `@ui-sdk/react` 直接导入组件。
 </Aside>
 
-## 声明样式层
+## 声明样式层与可选默认外观
 
-ui-sdk 的可选默认外观放在 `@layer ui-sdk` 中。在全局样式表最顶部声明这一层，让它优先级低于你自己的样式：
-
-```css title="globals.css"
-@layer ui-sdk;
-@import "tailwindcss";
-```
-
-如果你使用 Tailwind，把 `@layer ui-sdk;` 放在 `@import "tailwindcss"` 之前。这样你的工具类和自定义 CSS 始终覆盖默认外观。
-
-## 可选的默认外观
-
-想要一个开箱即用的基础样子，引入核心包自带的样式：
+想要一个开箱即用的基础样子，引入核心包自带的样式（Next.js 放在 `app/layout.tsx` 顶部，Vite 放在 `main.tsx` 顶部）：
 
 ```ts
 import "@ui-sdk/core/web.css";
+```
+
+如果你使用 Tailwind CSS，则改为在全局样式表中紧跟在 Tailwind 之后引入，并放入 `layer(components)`——这样既高于 Tailwind 的基础重置，又低于工具类，保证类名始终生效；同时在最顶部声明 `@layer ui-sdk;`：
+
+```css title="globals.css"
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
 ```
 
 不引入也完全可用：组件只输出结构与 `data-*` 状态属性，外观全部由你的设计系统决定。参见[样式与动画](/docs/concepts/styling-and-animation)。
