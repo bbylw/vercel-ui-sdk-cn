@@ -58,7 +58,7 @@ import { Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 </ToggleGroup>;
 ```
 
-不传 `multiple` 时同一时刻只有一个按下：按新按钮会弹起其他按钮，再按当前按下的按钮会清空选择。设 `deselectable={false}` 让选择始终保留一项，并搭配 `defaultValue` 指定初始项，例如视图切换器用 `defaultValue={["list"]}` 保证总有一种视图被选中。
+不传 `multiple` 时同一时刻只有一个按下：按新按钮会弹起其他按钮，再按当前按下的按钮会清空选择。设 `deselectable={false}` 让选择始终保留一项，并搭配 `defaultValue` 指定初始项，例如视图切换器用 `defaultValue={["list"]}` 保证总有一种视图被选中。`deselectable={false}` 只限制用户交互：控制器的 `setValue([])` 仍可清空选择。
 
 组的值**始终是数组**，按按钮在文档里的顺序排列；组内按钮自己的 `pressed` / `defaultPressed` 不生效。有方向含义的图标（箭头、对齐）给 `ToggleIcon` 加 `mirror`，在从右到左的文本里水平翻转；时钟、对勾这类描绘事物的图标不用翻。
 

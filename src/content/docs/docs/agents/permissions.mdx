@@ -85,7 +85,7 @@ const agent = createAgent({
 </Field>
 ```
 
-`data-agent-hidden` 内的变更仍到达你的观察日志，而 `agent.subscribe` 保持安静；其中的标题也不会为组件或区域命名。秘密值不进 `snapshot`、`act` 结果与变更事件，字段的错误文本也读作 `"[redacted]"`，且对秘密字段的 `set` 不会与当前值比较，避免智能体猜测探测。密码、卡号、一次性验证码字段无需标记即按秘密处理；用 CSS 隐藏、`hidden`、关闭的 `<details>` 或 `aria-hidden="true"` 的组件无需标记即不可见，`inert` 区域内的组件则列为禁用。开发时拼错的标记（如 `data-agent-confim`）会记录一条警告并指出本意的名字。
+`data-agent-hidden` 内的变更仍到达你的观察日志，而 `agent.subscribe` 保持安静；其中的标题也不会为组件或区域命名。秘密值不进 `snapshot`、`act` 结果与变更事件，字段的错误文本也读作 `"[redacted]"`，且对秘密字段的 `set` 不会与当前值比较，避免智能体猜测探测。密码、卡号、一次性验证码字段无需标记即按秘密处理；用 CSS 隐藏、`hidden`、关闭的 `<details>` 或 `aria-hidden="true"` 的组件无需标记即不可见，且在其隐藏期间的变更不会被 `agent.subscribe` 报告，`inert` 区域内的组件则列为禁用。开发时拼错的标记（如 `data-agent-confim`）会记录一条警告并指出本意的名字。
 
 ## 取消值变更
 

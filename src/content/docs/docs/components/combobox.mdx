@@ -119,7 +119,7 @@ function Example() {
 
 ## 受控与控制器
 
-值用 `value` / `onValueChange` 控制，输入文本用 `query` / `onQueryChange`，开合用 `open` / `onOpenChange`，三者独立。回调先收到提议值再收到 details，`details.cancel()` 可拒绝。对象值用 `itemToValue`、`itemToLabel`、`isItemEqualToValue` 处理标识与比较。`createComboboxController()` 创建的控制器提供 `open / close / toggle / getValue / setValue / clear / getQuery / setQuery / focus / isOpen`。参见[状态与事件](/docs/concepts/state-and-events)与[控制器](/docs/concepts/controllers)。
+值用 `value` / `onValueChange` 控制，输入文本用 `query` / `onQueryChange`，开合用 `open` / `onOpenChange`，三者独立。回调先收到提议值再收到 details，`details.cancel()` 可拒绝。输入法组合期间（如中文拼音或日文假名转换），列表保持当前过滤结果不变，且 `onQueryChange` 会收到 `details.composing: true`；服务端搜索应等其为 `false` 后再发请求（异步选项会自动等待）。对象值用 `itemToValue`、`itemToLabel`、`isItemEqualToValue` 处理标识与比较。`createComboboxController()` 创建的控制器提供 `open / close / toggle / getValue / setValue / clear / getQuery / setQuery / focus / isOpen`。参见[状态与事件](/docs/concepts/state-and-events)与[控制器](/docs/concepts/controllers)。
 
 ## 样式与状态
 
@@ -151,7 +151,7 @@ function Example() {
 - `value` / `defaultValue`（`T | T[] | null`）：受控值 / 初始值，`multiple` 时为数组，`null` 表示未选。
 - `onValueChange`（`(value, details) => void`）：值想变更时调用，`details.reason` 说明来源，`details.cancel()` 拦截。
 - `multiple`（`boolean`）：允许多选，值为列表，选择后列表保持打开。
-- `query` / `defaultQuery` / `onQueryChange`（`string`）：输入框文本（查询）。
+- `query` / `defaultQuery` / `onQueryChange`（`string`）：输入框文本（查询）；`onQueryChange` 的 `details.composing` 指示输入法是否仍在组合中。
 - `open` / `defaultOpen` / `onOpenChange`：列表开合。
 - `items` / `emptyItems`（`ListData<T>`）、`filter`（`ListFilter<T>`）：选项数据与过滤。
 - `maxSelected`（`number`）、`keepQuery`（`boolean`）、`autoHighlight`（`"always" | "selected" | boolean`）、`allowCustomValue`（`boolean`）。

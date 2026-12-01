@@ -63,7 +63,7 @@ const speeds = [{ value: "standard", label: "标准" }, { value: "express", labe
 
 把整张卡的内容包进同一个 `label`，卡片任意位置都可点击；卡片自身的选中外观用 `:has([data-checked])` 表达，例如 `[data-slot="card"]:has([data-checked]) { border-color: var(--color-brand); background: var(--color-brand-wash); }`。
 
-需要把一组选择连同标题、说明一起描述时，用 `FieldSet` 与 `FieldLegend`，再用 `aria-labelledby` 指向 legend 的 id、`aria-describedby` 指向说明的 id。
+需要把一组选择连同标题、说明一起描述时，用 `FieldSet` 与 `FieldLegend`。legend 会自动为组命名，无需再单独设置标签；若有说明文本，用 `aria-describedby` 指向说明的 id。
 
 ## 指示器动画
 

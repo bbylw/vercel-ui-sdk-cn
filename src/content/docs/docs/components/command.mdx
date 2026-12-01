@@ -134,7 +134,7 @@ Command 不是弹出层，没有锚点变量；给列表限高并滚动即可，
 | --- | --- | --- |
 | `value` / `defaultValue` | `string \| null` | 高亮命令的值，`null` 表示不高亮。 |
 | `onValueChange` | `(value, details) => void` | 高亮变化；`details.index` 供虚拟列表滚动。 |
-| `query` / `onQueryChange` | `string` / `(query, details) => void` | 搜索文本及其变更。 |
+| `query` / `onQueryChange` | `string` / `(query, details) => void` | 搜索文本及其变更；`details.composing` 指示输入法是否仍在组合中。 |
 | `pages` / `onPagesChange` | `string[]` / `(pages, details) => void` | 页面栈及其变更。 |
 | `onAction` | `(value, details) => unknown` | 命令运行时回调；返回 Promise 进入待决态。 |
 | `items` / `emptyItems` | `CommandData` | 数据驱动的命令；搜索为空时显示 `emptyItems`。 |

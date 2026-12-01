@@ -67,7 +67,7 @@ import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field";
 
 传 `checked` 与 `onCheckedChange` 即可自己持有状态。`details.reason` 区分 `press`、`reset`、`restore` 与 `imperative`，`details.cancel()` 保留当前状态。
 
-要让开关在保存成功后才真正切换，先在回调里取消这次变更，保存完成后用控制器以 `imperative` 原因写回，并在回调里放行这个原因：
+要让开关在保存成功后才真正切换，先在回调里取消这次变更，保存完成后用控制器以 `imperative` 原因写回，并在回调里放行这个原因（智能体的变更也会上报 `"imperative"`，但 `details.source` 为 `"agent"`，因此应同时检查 `details.source !== "agent"` 再放行，让智能体触发的变更同样走保存流程）：
 
 ```tsx
 import { createSwitchController, Switch, SwitchThumb } from "@ui-sdk/react/switch";
@@ -81,7 +81,7 @@ const [saving, setSaving] = React.useState(false);
     controller={backups}
     aria-busy={saving}
     onCheckedChange={(next, details) => {
-      if (details.reason === "imperative") return;
+      if (details.reason === "imperative" && details.source !== "agent") return;
       details.cancel();
       if (saving) return;
       setSaving(true);

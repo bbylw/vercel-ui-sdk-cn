@@ -75,7 +75,7 @@ const roles = [
 </Select>;
 ```
 
-分组用 `{ type: "group", label, items }`。需要搜索时加 `SelectInput`，`filter` 控制匹配方式（`"contains"`、`"startsWith"`、自定义函数或 `false` 保留全部，用于服务端已过滤的结果）。
+分组用 `{ type: "group", label, items }`。需要搜索时加 `SelectInput`，`filter` 控制匹配方式（`"contains"`、`"startsWith"`、自定义函数或 `false` 保留全部，用于服务端已过滤的结果）；`onQueryChange(query, details)` 的 `details.composing` 指示输入法是否仍在组合中。
 
 ## 多选
 

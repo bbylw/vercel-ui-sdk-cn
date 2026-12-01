@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-ui-sdk 由两部分组成：`@ui-sdk/core` 提供与框架无关的行为（键盘导航、焦点、选择、弹出层定位、ARIA），框架包把这些行为绑定到 React、Vue、Svelte、Solid 或 Web Components 的组件上。组件本身不渲染任何样式。
+ui-sdk 由两部分组成：`@ui-sdk/core` 提供与框架无关的行为（键盘导航、焦点、选择、弹出层定位、ARIA），框架包把这些行为绑定到 React、Vue、Svelte、Solid、Web Components 或 Angular 的组件上。组件本身不渲染任何样式。
 
 ## 安装依赖
 
@@ -22,6 +22,7 @@ ui-sdk 由两部分组成：`@ui-sdk/core` 提供与框架无关的行为（键�
 | Svelte | `@ui-sdk/svelte` |
 | Solid | `@ui-sdk/solid` |
 | Web Components | `@ui-sdk/web` |
+| Angular | `@ui-sdk/angular` |
 
 <Aside type="note" title="按入口导入">
 每个组件都有独立入口，例如 `@ui-sdk/react/select`。框架包没有根入口，不要从 `@ui-sdk/react` 直接导入组件。

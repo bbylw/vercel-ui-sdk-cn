@@ -91,7 +91,7 @@ function Example() {
 
 ## 保留面板与页内查找
 
-未选中的面板默认卸载。面板的 `keepMounted` 让它隐藏留在页面里，保住输入草稿等局部状态；根或面板的 `hiddenUntilFound` 进一步以 `hidden="until-found"` 保留，页内查找命中时选中对应标签（reason 为 `find-in-page`），面板级设置覆盖根级，且隐含 `keepMounted`。React 在服务端输出布尔 `hidden`，水合后面板才可被查找。
+未选中的面板默认卸载。面板的 `keepMounted` 让它隐藏留在页面里，保住输入草稿等局部状态；当智能体切换到其他标签时，用户原本所在的面板也会保持挂载并隐藏（避免丢失草稿），直到用户再次切到该标签并离开后才卸载。根或面板的 `hiddenUntilFound` 进一步以 `hidden="until-found"` 保留，页内查找命中时选中对应标签（reason 为 `find-in-page`），面板级设置覆盖根级，且隐含 `keepMounted`。React 在服务端输出布尔 `hidden`，水合后面板才可被查找。
 
 ## 受控与链接
 

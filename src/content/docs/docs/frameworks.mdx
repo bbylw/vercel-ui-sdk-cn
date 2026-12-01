@@ -1,6 +1,6 @@
 ---
 title: "框架适配"
-description: "同一套行为核心，五个框架适配器：React、Vue、Svelte、Solid 与 Web Components 的安装、受控习惯用法、部件命名与无构建选项。"
+description: "同一套行为核心，六个框架适配器：React、Vue、Svelte、Solid、Web Components 与 Angular 的安装、受控习惯用法、部件命名与无构建选项。"
 sidebar:
   order: 91
 ---
@@ -18,6 +18,7 @@ ui-sdk 的行为住在框架无关的 `@ui-sdk/core` 里。每个框架有一个
 | Svelte | `@ui-sdk/svelte` | `@ui-sdk/core` |
 | Solid | `@ui-sdk/solid` | `@ui-sdk/core` |
 | Web Components | `@ui-sdk/web` | `@ui-sdk/core` |
+| Angular | `@ui-sdk/angular` | `@ui-sdk/core` |
 
 ```bash
 bun add @ui-sdk/react @ui-sdk/core
@@ -34,7 +35,7 @@ import { Button } from "@ui-sdk/react/button";
 import { Select, SelectContent, SelectItem } from "@ui-sdk/react/select";
 ```
 
-一个根与若干部件，按组件页的「组合」嵌套。换部件的元素用 `render`，不用 `as` 属性。这套形状在五个框架里相同。
+一个根与若干部件，按组件页的「组合」嵌套。换部件的元素用 `render`，不用 `as` 属性。这套形状在六个框架里相同。
 
 ## 受控与不受控
 
@@ -47,6 +48,7 @@ import { Select, SelectContent, SelectItem } from "@ui-sdk/react/select";
 | Svelte | `bind:value={x}` | `onvaluechange` |
 | Solid | `value={x}` | `onValueChange` |
 | Web Components | `.value = x`（属性/特性） | `value-change` 事件 |
+| Angular | `[(value)]="x"` | `(valueChange)` |
 
 ```tsx
 // React
@@ -76,6 +78,7 @@ import { Select, SelectContent, SelectItem } from "@ui-sdk/react/select";
 | Svelte | `@ui-sdk/svelte/agent` |
 | Solid | `@ui-sdk/solid/agent` |
 | Web Components | `@ui-sdk/web/agent` |
+| Angular | `@ui-sdk/angular/agent` |
 
 详见[连接智能体](/docs/agents/connect)。
 

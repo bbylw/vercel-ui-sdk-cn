@@ -136,7 +136,7 @@ function Example() {
 根 `Autocomplete` 的常用属性：
 
 - `value` / `defaultValue`（`string`）：受控文本 / 初始文本，重置回到默认值。
-- `onValueChange`（`(value, details) => void`）：文本想变更时调用，`details.cancel()` 保留原值；选中建议时 `details.item` 包含该建议的 `value` 与 `label`，便于区分同名建议。
+- `onValueChange`（`(value, details) => void`）：文本想变更时调用，`details.cancel()` 保留原值，`details.composing` 指示输入法是否仍在组合中；选中建议时 `details.item` 包含该建议的 `value` 与 `label`，便于区分同名建议。
 - `open` / `defaultOpen` / `onOpenChange`：单独控制建议的开合。
 - `items` / `emptyItems`（`ListData<string>`）：作为数据的建议 / 空字段时的建议。
 - `filter`（`"contains" | "startsWith" | "fuzzy" | 函数 | false`）：过滤方式。

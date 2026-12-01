@@ -79,7 +79,7 @@ function Example() {
 </TreeItemLabel>
 ```
 
-`checkStrategy` 决定 `checked` 数组报告哪些项：`"leaf"`（默认）报勾选的叶子，`"trunk"` 报最外层全勾选项，`"branch"` 报所有全勾选项，`"independent"` 各项独立、不级联。`current` 标记当前页的项：输出 `aria-current="page"`、优先持有 Tab 停靠点，其祖先自动展开。
+`checkStrategy` 决定 `checked` 数组报告哪些项：`"leaf"`（默认）报勾选的叶子，`"trunk"` 报最外层全勾选项，`"branch"` 报所有全勾选项，`"independent"` 各项独立、不级联。`current` 标记当前页的项：输出 `aria-current="page"`、优先持有 Tab 停靠点，其祖先自动展开（用手写 `TreeItem` 部件时，折叠分支不会渲染子项，因此需在 `defaultExpanded` 中一并列出当前页的祖先，或给组设 `keepMounted`）。
 
 ## 懒加载子节点
 

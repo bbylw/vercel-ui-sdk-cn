@@ -14,6 +14,7 @@ sidebar:
 core 在弹出层上设置定位变量，供你使用：
 
 - `--anchor-width` / `--anchor-height`：锚点尺寸，常用来让列表和触发器同宽。
+- `--available-height`：可用高度（popover 下为到视口边缘的剩余空间；sheet 模式下为软键盘上方的剩余空间，因此一条 `max-height: var(--available-height)` 在两种展示形态下都适用）。
 - `--transform-origin`：缩放动画的原点，跟随弹出方向。
 
 ```css

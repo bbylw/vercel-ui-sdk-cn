@@ -1,9 +1,0 @@
-# Enable low-memory GC mode (reduces peak RSS)
-smol = true
-
-[install]
-lockfile = true
-auto = "disable"
-
-[install.scopes]
-"@ui-sdk" = "https://registry.npmjs.org"

@@ -27,6 +27,7 @@ export { agent };
 | Svelte | `@ui-sdk/svelte/agent` |
 | Solid | `@ui-sdk/solid/agent` |
 | Web Components | `@ui-sdk/web/agent` |
+| Angular | `@ui-sdk/angular/agent` |
 
 ## 加一个组件
 
@@ -132,7 +133,7 @@ if (import.meta.hot) {
 export { agent };
 ```
 
-`registerTools` 在浏览器支持时通过 WebMCP 发布 `snapshot`、`query`、`act`。它的 `allow` 在浏览器智能体按按钮前先问你。清理函数在开发时 Vite 替换模块时移除旧注册。
+`registerTools` 在浏览器支持时通过 WebMCP 发布 `snapshot`、`query`、`act`。它的 `allow` 在浏览器智能体按按钮前先问你。调用失败时会把错误作为结果返回（如 `{ error: "…" }`），方便浏览器智能体读取失败原因。清理函数在开发时 Vite 替换模块时移除旧注册。
 
 在浏览器控制台可检查注册 API 是否存在：`typeof document.modelContext?.registerTool`，支持注册的浏览器返回 `"function"`。返回 `"undefined"` 时控制台示例仍可用，但该浏览器不会从 `registerTools` 收到 WebMCP 工具。
 
@@ -157,7 +158,7 @@ const stop = agent.subscribe((change) => {
 const recentChanges = changes.splice(0);
 ```
 
-把 `recentChanges` 放进发给模型的上下文。去掉 source 判断则连智能体自己的变更也收集。
+把 `recentChanges` 放进发给模型的上下文。去掉 source 判断则连智能体自己的变更也收集。组件在变更时若处于隐藏状态则不会被报告（待其显示后智能体可通过快照读取）；弹出层的打开与关闭始终报告。
 
 ## 相关页面
 
