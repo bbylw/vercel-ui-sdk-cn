@@ -81,6 +81,10 @@ import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, Slide
 
 `orientation="vertical"` 改为竖轴：底部是最小值，`ArrowUp` 增大，需要给滑块一个高度，组合方式与横向完全相同。所有部件都会带上 `data-orientation`。
 
+## 滑块对齐
+
+滑块默认以值居中，所以在两端各有一半伸出轨道。设 `thumbAlignment="edge"` 让它留在轨道内：最小值时起始边贴轨道起点，最大值时结束边贴轨道终点，中间均匀移动。它完全由 CSS 计算、无需测量，所以服务端标记已经正确；按压仍会把滑块中心放到指针下。
+
 ## 格式化与提交时保存
 
 `format` 接收 `Intl.NumberFormat` 选项或一个接受数值的函数，它决定 `SliderValue` 显示什么、屏幕阅读器为每个滑块读出什么，值本身仍是纯数字。`locale` 决定分隔符、数字与符号位置，不传时跟随页面 `lang`，未指定的情况下服务端标记使用英文格式，参见[服务端渲染](/docs/concepts/server-rendering)。
@@ -141,6 +145,7 @@ const time = (minutes: number) => `${Math.floor(minutes / 60)}:${String(minutes 
 | `min` / `max` | `number` | 边界，默认 0 与 100。 |
 | `step` / `largeStep` | `number` | 常规步长与大步长。 |
 | `minStepsBetweenThumbs` | `number` | 相邻滑块最少间隔的步数。 |
+| `thumbAlignment` | `"center" \| "edge"` | 滑块在两端是否留在轨道内，默认居中。 |
 | `orientation` | `"horizontal" \| "vertical"` | 轴向，竖向向上增大。 |
 | `format` | `Intl.NumberFormatOptions \| ((value: number) => string)` | 显示与朗读格式。 |
 | `locale` | `string` | 格式化使用的地区。 |
@@ -161,6 +166,7 @@ const time = (minutes: number) => `${Math.floor(minutes / 60)}:${String(minutes 
 | `ArrowLeft` / `ArrowDown` | 减少一个 `step`；从右到左书写时 `ArrowLeft` 增大。 |
 | `PageUp` / `PageDown`、`Shift` + 方向键 | 移动 `largeStep`，默认十个步长。 |
 | `Home` / `End` | 到最小值或最大值，或相邻滑块允许的最远处。 |
+| 拖拽中按 `Escape` | 回到拖拽开始处，不提交。 |
 
 ## 相关组件
 

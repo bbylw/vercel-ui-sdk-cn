@@ -36,11 +36,10 @@ ui-sdk 由两部分组成：`@ui-sdk/core` 提供与框架无关的行为（键�
 import "@ui-sdk/core/web.css";
 ```
 
-如果你使用 Tailwind CSS，则改为在全局样式表中紧跟在 Tailwind 之后引入，并放入 `layer(components)`——这样既高于 Tailwind 的基础重置，又低于工具类，保证类名始终生效；同时在最顶部声明 `@layer ui-sdk;`：
+如果你使用 Tailwind CSS，则改为在全局样式表中紧跟在 Tailwind 之后引入，并放入 `layer(components)`——这样既高于 Tailwind 的基础重置，又低于工具类，保证类名始终生效；同时在最顶部引入 `@ui-sdk/core/layer.css` 声明 `ui-sdk` 层：
 
 ```css title="globals.css"
-@layer ui-sdk;
-
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
 ```

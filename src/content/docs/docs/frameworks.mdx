@@ -21,7 +21,7 @@ ui-sdk 的行为住在框架无关的 `@ui-sdk/core` 里。每个框架有一个
 | Angular | `@ui-sdk/angular` | `@ui-sdk/core` |
 
 ```bash
-bun add @ui-sdk/react @ui-sdk/core
+npm install @ui-sdk/react @ui-sdk/core
 ```
 
 React 需要 React 19 与 React DOM 19 或更新；用 TypeScript 时还需要 `@types/react` 19.2.10 或更新。
@@ -104,7 +104,7 @@ import { Select, SelectContent, SelectItem } from "@ui-sdk/react/select";
 
 ## 默认外观（可选）
 
-组件本身无样式。`@ui-sdk/core/web.css` 提供一套可选的默认外观；你也可以完全用自己的 CSS 或 Tailwind，通过 `data-slot` 与状态属性写样式。用 Tailwind 时在全局样式表顶部声明 `@layer ui-sdk;`（在 `@import "tailwindcss"` 之上）。详见[样式与动画](/docs/concepts/styling-and-animation)。
+组件本身无样式。`@ui-sdk/core/web.css` 提供一套可选的默认外观；你也可以完全用自己的 CSS 或 Tailwind，通过 `data-slot` 与状态属性写样式。用 Tailwind 时在全局样式表顶部引入 `@import "@ui-sdk/core/layer.css";`（在 `@import "tailwindcss"` 之上）。详见[样式与动画](/docs/concepts/styling-and-animation)。
 
 ## 相关页面
 

@@ -103,9 +103,13 @@ function StarButton() {
 
 组用 `value` + `onValueChange`（数组），挂载时不触发。按钮自己的 `onPressedChange` 先于组的回调运行，在任一处 `details.cancel()` 都会取消这次变更。`createToggleGroupController()` 提供 `getValue / setValue / isPressed(value) / toggle(value) / focus(value?)`，`setValue([])` 清空选择；非 `multiple` 时数组里只有第一个值生效。参见[状态与事件](/docs/concepts/state-and-events)与[控制器](/docs/concepts/controllers)。
 
+## 混合状态
+
+当切换按钮只部分为真时（例如选区只有部分加粗时的加粗按钮），传 `pressed="mixed"`。它读作 `aria-pressed="mixed"` 并带 `data-mixed`，按下会请求 `true`。
+
 ## 样式与状态
 
-- 按钮 `toggle`：`data-pressed`（按下）、`data-disabled`、`data-orientation`（组的方向）、`data-has-icon`（含图标部件）。
+- 按钮 `toggle`：`data-pressed`（按下）、`data-mixed`（半选）、`data-disabled`、`data-orientation`（组的方向）、`data-has-icon`（含图标部件）。
 - 图标 `toggle-icon`：`data-mirror`（设了 `mirror`）。
 - 组 `toggle-group`：`data-orientation`（`horizontal` / `vertical`）、`data-disabled`、`data-has-icons`（任一按钮含图标，方便没有图标的按钮对齐）。
 
@@ -141,7 +145,7 @@ function StarButton() {
 
 | 属性 | 类型 | 说明 |
 | --- | --- | --- |
-| `pressed` / `defaultPressed` | `boolean` | 受控 / 初始按下状态，组内由组的值决定 |
+| `pressed` / `defaultPressed` | `boolean \| "mixed"` | 受控 / 初始按下状态，`"mixed"` 表示部分为真；组内由组的值决定 |
 | `onPressedChange` | `(pressed, details) => void` | 按下回调，`details.cancel()` 可取消 |
 | `value` | `string` | 组内标识，默认为生成的 id |
 | `disabled` | `boolean` | 禁止按下 |

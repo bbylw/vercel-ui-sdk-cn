@@ -1,0 +1,162 @@
+---
+title: "步骤条"
+description: "Stepper 把任务拆成有序步骤：每步是一个按钮，方向键在步骤间移动，Next / Back 逐步推进，支持线性与非线性流程。"
+sidebar:
+  order: 78
+---
+
+`Stepper`（步骤条）用于结账、注册或设置向导这类分成多步的任务。步骤是一组只有一个 Tab 停靠点的按钮，当前步骤带 `aria-current="step"`，Next 与 Back 每次移动一步。只是展示进度、不接受选择时用[进度条](/docs/components/progress)；在互斥内容面板间切换用[标签页](/docs/components/tabs)。
+
+## 组合
+
+```text
+Stepper
+├── StepperList
+│   ├── StepperItem
+│   │   ├── StepperTrigger
+│   │   │   └── StepperIndicator
+│   │   ├── StepperTitle
+│   │   ├── StepperDescription
+│   │   └── StepperSeparator
+│   └── StepperItem
+├── StepperPanel
+├── StepperPrevious
+└── StepperNext
+```
+
+每个 `StepperItem` 取一个 `value`，与之同 `value` 的 `StepperPanel` 在该步骤为当前步骤时显示。步骤里的每个部件都是可选的；`StepperSeparator` 是通向下一步的线，对屏幕阅读器隐藏。
+
+## 用法
+
+```tsx
+import {
+  Stepper,
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperList,
+  StepperNext,
+  StepperPanel,
+  StepperPrevious,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+} from "@ui-sdk/react/stepper";
+
+function Example() {
+  return (
+    <Stepper aria-label="结账">
+      <StepperList>
+        <StepperItem value="address">
+          <StepperTrigger>
+            <StepperIndicator>1</StepperIndicator>
+          </StepperTrigger>
+          <StepperTitle>地址</StepperTitle>
+          <StepperDescription>收货地址</StepperDescription>
+          <StepperSeparator />
+        </StepperItem>
+        <StepperItem value="payment">
+          <StepperTrigger>
+            <StepperIndicator>2</StepperIndicator>
+          </StepperTrigger>
+          <StepperTitle>支付</StepperTitle>
+        </StepperItem>
+      </StepperList>
+      <StepperPanel value="address">填写收货地址。</StepperPanel>
+      <StepperPanel value="payment">添加银行卡。</StepperPanel>
+      <StepperPrevious>上一步</StepperPrevious>
+      <StepperNext>下一步</StepperNext>
+    </Stepper>
+  );
+}
+```
+
+`StepperList` 渲染 `<ol>`，每个 `StepperItem` 渲染 `<li>`；`StepperTrigger`、`StepperPrevious` 与 `StepperNext` 渲染 `<button>`，页面里只保留当前步骤的 `StepperPanel`。给面板设 `keepMounted` 可让它在页面里保持隐藏，人们在其中输入的内容不会丢。
+
+焦点落在某一步时，屏幕阅读器先读它的标题作为名称，再读描述。默认第一步是当前步骤，除非你设了 `defaultValue`；传 `value` 与 `onValueChange` 可受控。把 Back 与 Next 放在列表之后：服务端渲染时，列表之前的部件还不知道有哪些步骤，会按没有步骤来渲染。
+
+## 校验步骤
+
+每次变更都先经过 `onValueChange`，并带 `reason`：`item-press`、`next-press`、`previous-press`、`item-removed`（当前步骤离开页面时）或 `imperative`。想让人们在字段有效前停留在某一步，调用 `details.cancel()`：
+
+```tsx
+<Stepper
+  onValueChange={(value, details) => {
+    if (details.reason === "next-press" && !addressValid) {
+      details.cancel();
+    }
+  }}
+>
+  {/* 步骤与面板 */}
+</Stepper>
+```
+
+## 线性与非线性
+
+步骤条默认是线性的：人们可以回到当前步骤之前的任何一步，也可以前进到下一步，但不能跳到更后面的步骤。够不到的步骤带 `aria-disabled` 且仍可聚焦，人们仍能听到后面有什么。给步骤标 `completed` 可让人跳过它，标 `disabled` 则让它不可达。
+
+用 `createStepperController()` 创建控制器并传给 `controller`。它的 `setValue()` 移动到人们可达的步骤，`next()` 与 `previous()` 像按钮一样移动。
+
+`orientation="vertical"` 把步骤排成一列，改用上下方向键；`loop={false}` 让方向键停在两端。
+
+设 `linear={false}` 则允许人们以任意顺序选择任意步骤，禁用的步骤仍不可达。
+
+## 样式与状态
+
+部件不带样式。步骤的每个部件都用 `data-complete`、`data-current` 或 `data-upcoming` 表示状态，指示器、标题与分隔线可以各自跟随；每个部件上的 `data-orientation` 说明步骤的排列方向。
+
+各部件的 `data-slot` 为 `stepper`、`stepper-list`、`stepper-item`、`stepper-trigger`、`stepper-indicator`、`stepper-separator`、`stepper-title`、`stepper-description`、`stepper-panel`、`stepper-previous`、`stepper-next`。步骤内的部件带 `data-complete` / `data-current` / `data-upcoming` 与 `data-disabled`（禁用或在线性流程中不可达）；`StepperPrevious` 与 `StepperNext` 在无处可去时带 `data-disabled`。
+
+```css
+[data-slot="stepper-item"][data-current] [data-slot="stepper-indicator"] {
+  background: var(--color-brand);
+  color: var(--color-primary-foreground);
+}
+[data-slot="stepper-item"][data-complete] [data-slot="stepper-separator"] {
+  background: var(--color-brand);
+}
+[data-slot="stepper-item"][data-upcoming] [data-slot="stepper-indicator"] {
+  opacity: 0.5;
+}
+```
+
+步骤条不额外暴露 CSS 变量，状态全部通过数据属性表达。详见[样式与动画](/docs/concepts/styling-and-animation)。
+
+## API
+
+根 `Stepper` 的常用属性：
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `value` / `defaultValue` | `string \| null` | 受控 / 初始当前步骤；`null` 让第一步为当前步骤。 |
+| `onValueChange` | `(value, details) => void` | 当前步骤想变化时运行，`details.reason` 说明原因，`details.cancel()` 拦截。 |
+| `orientation` | `"horizontal" \| "vertical"` | 方向键轴向，默认横向。 |
+| `linear` | `boolean` | 是否按顺序推进，默认 `true`。 |
+| `loop` | `boolean` | 方向键是否首尾循环，默认 `true`。 |
+| `controller` | `object` | 用 `createStepperController()` 创建。 |
+
+`StepperItem` 必填 `value`，另有 `disabled` 与 `completed`；`StepperPanel` 必填 `value`，另有 `keepMounted`；`StepperList`、`StepperTrigger`、`StepperIndicator`、`StepperSeparator`、`StepperTitle`、`StepperDescription`、`StepperPrevious` 与 `StepperNext` 没有自己的 props。根用 `aria-label` 命名整个步骤条。
+
+`createStepperController()` 创建的控制器提供 `getValue / setValue / next / previous / focus`。根的状态有 `value`、`orientation`、`hasNext`、`hasPrevious`（服务端为 `false`，因为根先于步骤渲染；`StepperNext` 自己的 `disabled` 从一开始就正确）；步骤内各部件的状态有 `status`（`complete` / `current` / `upcoming`）、`disabled`、`orientation`；`StepperPrevious` 与 `StepperNext` 的状态有 `disabled`。参见[控制器](/docs/concepts/controllers)。
+
+## 键盘与无障碍
+
+步骤条是带 `aria-label` 命名的 `group`，步骤是 `list` 里的 `listitem`，每个 `listitem` 里是一个按钮。每个步骤的按钮通过 `aria-labelledby` 由标题命名、通过 `aria-describedby` 由描述补充；当前步骤带 `aria-current="step"`，它的面板由该步骤的标题命名。够不到的步骤，以及无处可去的 Previous / Next，带 `aria-disabled="true"`。
+
+步骤只有一个 Tab 停靠点（roving focus），`Tab` 进入时落在当前步骤上。
+
+| 按键 | 行为 |
+| --- | --- |
+| `ArrowRight` / `ArrowLeft` | 横向步骤条中在步骤间移动焦点 |
+| `ArrowDown` / `ArrowUp` | 纵向步骤条中在步骤间移动焦点 |
+| `Home` / `End` | 聚焦第一步或最后一步 |
+| `Enter` / `Space` | 让聚焦的步骤成为当前步骤（若可达） |
+
+从右到左的文本里左右方向键互换。
+
+## 相关组件
+
+- [标签页](/docs/components/tabs)：在互斥内容面板间切换。
+- [分段控件](/docs/components/segmented-control)：少量互斥选项的切换。
+- [进度条](/docs/components/progress)：只展示进度，不接受步骤选择。
+- [控制器](/docs/concepts/controllers)：从组件树外推进或回退步骤。

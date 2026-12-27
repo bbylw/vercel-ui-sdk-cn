@@ -25,7 +25,7 @@ Dialog
     └── DialogClose
 ```
 
-标题为对话框命名，描述补充上下文，可以有多个 Close 部件（纯图标的关闭按钮记得给 `aria-label`）。`DialogBackdrop` 可选；不放它时可以直接给内容的 `::backdrop` 写样式。`DialogContent` 是进入浏览器顶层的 `div`（popover），不是原生 `<dialog>`。
+标题为对话框命名，描述补充上下文，可以有多个 Close 部件（纯图标的关闭按钮记得给 `aria-label`）。`DialogBackdrop` 可选；不放它时可以直接给内容的 `::backdrop` 写样式。`DialogContent` 是进入浏览器顶层的 `div`（popover），不是原生 `<dialog>`。想让整个对话框随页面滚动，把内容放进可选的 `DialogViewport`（见下文）。
 
 ## 用法
 
@@ -59,7 +59,7 @@ function Example() {
 
 ## 表单
 
-`method="dialog"` 的表单在有效提交时关闭对话框，提交按钮的 `value` 成为 `returnValue`，与 Close 部件的 `value` 一致。普通表单则保持打开，由你自己决定何时关闭。
+`method="dialog"` 的表单在有效提交且没有 `submit` 处理器 `preventDefault()` 时关闭对话框，提交按钮的 `value` 成为 `returnValue`，与 Close 部件的 `value` 一致。普通表单则保持打开，由你自己决定何时关闭。
 
 ```tsx
 <Dialog
@@ -100,16 +100,33 @@ function Example() {
 </Dialog>
 ```
 
+## 整页滚动
+
+想让整个对话框随页面滚动，把内容放进 `DialogViewport`：视口覆盖整页，并在内容的位置进入顶层，所以给它 `overflow-y: auto` 并让内容按需长高。按压视口上内容之外的区域算外部按压；视口上的 `keepMounted` 会连同背板保留内容；其中的内容带 `data-viewport`，可据此写滚动时的样式。根的 `container` 移动的是视口，内容上的 `container` 不起作用。视口与内容一样带 `data-presentation`，因为对话框以 sheet 呈现时它也是 sheet 的视口。
+
+```tsx
+<Dialog>
+  <DialogTrigger>阅读条款</DialogTrigger>
+  <DialogViewport className="overflow-y-auto">
+    <DialogBackdrop />
+    <DialogContent>
+      <DialogTitle>服务条款</DialogTitle>
+      {/* 内容随页面一起滚动 */}
+    </DialogContent>
+  </DialogViewport>
+</Dialog>
+```
+
 ## 受控与快捷键
 
 传 `open` 并在 `onOpenChange` 里更新，`details.cancel()` 可拦截，`onOpenChangeComplete` 在动画结束后回调。触发器的 `shortcut`（如 `"mod+j"`）从页面任何位置打开对话框，`DialogShortcut` 显示当前平台的按键并设置 `aria-keyshortcuts`。要从组件树外控制，用 `createDialogController()` 创建控制器传给根与外部触发器，`open()` 返回的 Promise 在关闭时带着 `returnValue` resolve。参见[控制器](/docs/concepts/controllers)。
 
 ## 样式与状态
 
-各部件的 `data-slot` 为 `dialog-trigger`、`dialog-backdrop`、`dialog-content`、`dialog-close` 等：
+各部件的 `data-slot` 为 `dialog-trigger`、`dialog-backdrop`、`dialog-viewport`、`dialog-content`、`dialog-close` 等：
 
 - 触发器、背板与内容：`data-open` / `data-closed`；背板与内容另有 `data-starting-style` / `data-ending-style` 供入场退场动画。
-- 内容：`data-presentation="dialog" | "sheet"` 标记本次呈现方式，软键盘遮挡时带 `data-keyboard`。
+- 内容：`data-presentation="dialog" | "sheet"` 标记本次呈现方式，软键盘遮挡时带 `data-keyboard`；放在 `DialogViewport` 里时带 `data-viewport`。
 - Close 部件：`action` 运行中带 `data-pending`。
 
 内容上的 CSS 变量：`--dialog-stack`（嵌套在其上方的对话框数）、`--keyboard-inset`、`--visual-viewport-width` / `--visual-viewport-height` / `--visual-viewport-top`；以 sheet 呈现时改用 `--drawer-progress`（开合进度 0 到 1）、`--drawer-dim`（页面压暗程度）、`--drawer-stack`，并可自设 `--sheet-backdrop` 颜色。
@@ -142,7 +159,7 @@ function Example() {
 | `persistentElements` | `(string \| Element)[] \| (() => Element[])` | 模态期间保持可用的页面元素。 |
 | `controller` | `PopupController` | 用 `createDialogController()` 创建。 |
 
-`DialogContent` 另有 `initialFocus`（打开时焦点去向）、`finalFocus`（关闭后焦点去向）、`inline`（将内容与背板留在当前容器内而非顶层，适合应用预览等局部框架，建议搭配 `modal="trap-focus"`）、`keepMounted`、`container`；`DialogClose` 有 `value` 与 `action`（返回 Promise 时保持打开直到完成）。
+`DialogContent` 另有 `initialFocus`（打开时焦点去向）、`finalFocus`（关闭后焦点去向）、`inline`（将内容与背板留在当前容器内而非顶层，适合应用预览等局部框架，建议搭配 `modal="trap-focus"`）、`keepMounted`、`container`；`DialogClose` 有 `value` 与 `action`（返回 Promise 时保持打开直到完成）。`DialogViewport` 可选，是包住内容的全屏元素，在内容的位置进入顶层，接受 `keepMounted`。
 
 ## 键盘与无障碍
 

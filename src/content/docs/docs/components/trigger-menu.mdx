@@ -56,7 +56,7 @@ function Example() {
 
 ## 触发器即数据
 
-每个触发器有 `char`（可以是 `"[["` 这样的多字符）与 `items`；items 可以是字符串、对象、分组或加载器。同一字段可以在 `@` 后列人、`/` 后列命令、`#` 后列频道。`boundary: "start"` 只在文本开头匹配（前导空格即可逃逸）；`spaces`、`pattern`、`maxLength` 决定查询可包含什么，`filter` 决定如何收窄，`insert` 决定用什么替换触发字符与查询。
+每个触发器有 `char`（可以是 `"[["` 这样的多字符）与 `items`；items 可以是字符串、对象、分组或加载器。同一字段可以在 `@` 后列人、`/` 后列命令、`#` 后列频道。触发器的 `maxVisible` 限制过滤后最多显示多少项，例如长名单只显示 10 个。`boundary: "start"` 只在文本开头匹配（前导空格即可逃逸）；`spaces`、`pattern`、`maxLength` 决定查询可包含什么，`filter` 决定如何收窄，`insert` 决定用什么替换触发字符与查询。
 
 ```tsx
 const triggers: TriggerDefinition[] = [
@@ -110,11 +110,15 @@ const commands = [
 </TriggerMenuEmpty>
 ```
 
+## 虚拟化
+
+长列表可以把全部建议交给触发器的 `items`，只渲染视野内的行。方向键可能把高亮移到尚未渲染的行，`onHighlight` 告诉虚拟化器把哪一行滚入视野。行从列表的 `items`（匹配查询的建议）渲染，并给每行传它在完整列表里的 `index`，无障碍属性才能描述它的位置。
+
 ## 编辑器适配与控制器
 
 传 `editor` 把菜单连到自行渲染的字段或其他编辑器（如 Tiptap）；`textFieldAdapter()` 为 textarea 或 input 创建适配器。自定义适配器要读取文本与选区、按偏移测量矩形、把一次替换作为单个撤销步骤并报告变化；非用户产生的变化（如协作者）用 `user: false` 报告，菜单不会为其打开。
 
-`createTriggerMenuController()` 供任意位置操作：`open({ trigger: "@" })` 先在光标处键入触发字符再打开，返回的 Promise 在关闭时解析；`insert(content)` 替换当前匹配或在光标处插入；另有 `getQuery()`、`getMatch()`、`focus()`。选择条目保留原生字段的撤销历史，Command+Z / Control+Z 找回查询。
+`createTriggerMenuController()` 供任意位置操作：`open({ trigger: "@" })` 先在光标处键入触发字符再打开，返回的 Promise 在关闭时解析；紧跟在一个词后面时它会先键入一个空格，让触发符能匹配。`choose(value)` 像按 Enter 一样选择已打开菜单里的条目，运行它的 `onSelect` 并插入；智能体用 `open` 打开菜单、用 `choose` 选条目。`insert(content)` 替换当前匹配或在光标处插入；另有 `getQuery()`、`getMatch()`、`focus()`。选择条目保留原生字段的撤销历史，Command+Z / Control+Z 找回查询。
 
 ```tsx
 const menu = createTriggerMenuController();
@@ -124,7 +128,7 @@ menu.insert("6 月 12 日");
 
 ## 样式与状态
 
-列表默认在光标下方打开，翻转保持在屏内；`side`、`align`、`sideOffset`、`alignOffset`、`collisionPadding`、`anchor`、`container`、`keepMounted` 与其他弹出层一致。`data-slot` 有 `trigger-menu-input`、`trigger-menu-content`、`trigger-menu-item`、`trigger-menu-empty`、`trigger-menu-item-icon` 等：输入与内容带 `data-open` / `data-closed` 与 `data-trigger`（当前触发字符，可让命令列表用等宽字体），内容另有 `data-starting-style` / `data-ending-style` 与 `data-has-icons`；条目带 `data-highlighted` / `data-disabled` / `data-has-icon`；空状态带 `data-empty` / `data-loading`；`mirror` 图标带 `data-mirror`（RTL 文本中翻转）。
+列表默认在光标下方打开，翻转保持在屏内；`side`、`align`、`sideOffset`、`alignOffset`、`collisionPadding`、`anchor`、`container`、`keepMounted` 与其他弹出层一致。`data-slot` 有 `trigger-menu-input`、`trigger-menu-content`、`trigger-menu-item`、`trigger-menu-empty`、`trigger-menu-item-icon` 等：输入与内容带 `data-open` / `data-closed` 与 `data-trigger`（当前触发字符，可让命令列表用等宽字体），内容另有 `data-starting-style` / `data-ending-style`、`data-has-icons` 与 `data-modality="keyboard"`（区分键盘与指针高亮）；条目带 `data-highlighted` / `data-disabled` / `data-has-icon`；空状态带 `data-empty` / `data-loading`；`mirror` 图标带 `data-mirror`（RTL 文本中翻转）。
 
 内容上的 CSS 变量：`--anchor-width` / `--anchor-height`、`--available-width` / `--available-height`、`--transform-origin`、`--arrow-offset`。
 
@@ -150,6 +154,7 @@ menu.insert("6 月 12 日");
 | `editor` | `TextEditorAdapter` | 连接外部编辑器；Input 与 TokenInput 自动设置。 |
 | `open` / `onOpenChange` | `boolean` / `(open, details) => void` | 受控开合；仅有匹配时显示，`details` 含 `trigger`，可 `cancel()`。 |
 | `onOpenChangeComplete` | `(open: boolean) => void` | 动画结束后报告。 |
+| `onHighlight` | `(value, { index, event }) => void` | 高亮项变化，`index` 为它在列表中的行号，供虚拟化滚动。 |
 | `onQueryChange` | `(query, details) => void` | 查询文本变化；`details.argument` 为正在输入的参数名。 |
 | `onSelect` | `(value, details) => void \| Promise` | 选中（含全部必填参数）；`details.insert()` / `preventDefault()`。 |
 | `autoHighlight` | `boolean` | 是否高亮首个匹配，让 Enter / Tab 直接选择。 |
@@ -159,7 +164,7 @@ menu.insert("6 月 12 日");
 | `controller` | `object` | 用 `createTriggerMenuController()` 创建。 |
 | `pendingAnnouncement` | `string` | `onSelect` 的 Promise 待决满 1 秒后的播报文案。 |
 
-触发器定义另有 `boundary`、`spaces`、`pattern`、`maxLength`、`type`、`items`、`filter`、`insert`；数据条目有 `value`、`label`、`keywords`、`disabled`、`after`、`arguments`；`TriggerMenuItem` 另有 `onSelect`；`TriggerMenuContent` 有定位 props 与 `keepMounted`。
+触发器定义另有 `boundary`、`spaces`、`pattern`、`maxLength`、`maxVisible`、`type`、`items`、`filter`、`insert`；数据条目有 `value`、`label`、`keywords`、`disabled`、`after`、`arguments`；`TriggerMenuItem` 另有 `onSelect`；`TriggerMenuContent` 有定位 props 与 `keepMounted`。
 
 ## 键盘与无障碍
 

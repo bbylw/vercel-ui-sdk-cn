@@ -101,7 +101,7 @@ function UsernameField() {
 </Field>
 ```
 
-每个部件都接受 `render`；作为函数时收到要展开的 props 与字段状态，`className`、`style` 也可为状态的函数。要让自定义控件像库里的那样接入字段，用 `useFieldControl()`：字段外返回 `null`，字段内返回 `name`、`disabled` 与 `props(props)`（合并 `id`、`aria-labelledby`、`aria-describedby`、`aria-invalid`、`disabled` 及字段 data 属性）。
+每个部件都接受 `render`；作为函数时收到要展开的 props 与字段状态，`className`、`style` 也可为状态的函数。要让自定义控件像库里的那样接入字段，用 `useFieldControl()`：字段外返回 `null`，字段内返回 `name`、`disabled` 与 `props(props)`（合并 `id`、`aria-labelledby`、`aria-describedby`、`aria-invalid`、`disabled` 及字段 data 属性；控件自己的 `aria-label` 非空时取代字段标签为它命名）。
 
 <Aside type="tip" title="优先用库里的控件">
 [智能体](/docs/agents)只能识别库里的组件，无法填写 `FieldControl`。有对应部件时优先用它。

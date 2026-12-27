@@ -9,7 +9,7 @@ ui-sdk 组件不渲染样式。它们输出稳定的 `data-slot` 标识和一组
 
 ## 三个抓手
 
-1. **`data-slot`**：部件的稳定名字，如 `data-slot="select-trigger"`、`data-slot="dialog-content"`。用它选中部件，不要用生成的类名或 id。
+1. **`data-slot`**：部件的稳定名字，如 `data-slot="select-trigger"`、`data-slot="dialog-content"`。用它选中部件，不要用生成的类名或 id。`data-slot` 属于部件：样式与测试助手靠它找到部件，所以部件会保留自己的 `data-slot`，忽略你传入的值；要标记自己的元素，请用别的属性，如 `data-name`。
 2. **状态属性**：`data-open`、`data-closed`、`data-checked`、`data-pressed`、`data-selected`、`data-highlighted`、`data-disabled` 等，随状态出现或消失。
 3. **CSS 自定义属性**：组件在根或弹出层上设置变量，如弹出层的 `--anchor-width`、`--transform-origin`，供你 sizing 与定位。
 
@@ -24,7 +24,9 @@ ui-sdk 组件不渲染样式。它们输出稳定的 `data-slot` 标识和一组
 
 ## 样式层
 
-可选默认外观在 `@layer ui-sdk`。在全局样式顶部声明 `@layer ui-sdk;`（Tailwind 项目放在 `@import "tailwindcss"` 之前），你的未分层样式自然覆盖它。
+可选默认外观在 `@layer ui-sdk`。在全局样式表顶部引入 `@import "@ui-sdk/core/layer.css";`（Tailwind 项目放在 `@import "tailwindcss"` 之前）。它最先声明 `ui-sdk` 层，所以无论页面把样式放在哪里，你的样式都能覆盖它；构建无法从包中导入 CSS 时，用 `@layer ui-sdk;` 作为第一行也能设定同样的顺序。CSS Module 随组件加载，太晚而不能排在最前，所以把这行留在全局样式表里。
+
+ui-sdk 在组件挂载后添加其余 CSS；`layer.css` 已包含服务端渲染的 HTML 在水合前需要的规则：留在页面里的关闭内容（如文字提示）带 `hidden`，即使类设置了 `display`，该文件也会让它保持隐藏，同时不碰 `hidden="until-found"`，页内查找仍能打开关闭的面板。
 
 同一层会自动去掉浏览器对 Popover、Dialog、Drawer、Tooltip 和 Hover Card 内容的默认边框、内边距和背景；而 Menu、Select、Combobox 和 Date Picker 内容保留浏览器默认值，请自行设置 `border`、`padding` 和 `background`（引入 `@ui-sdk/core/web.css` 时已处理）。
 

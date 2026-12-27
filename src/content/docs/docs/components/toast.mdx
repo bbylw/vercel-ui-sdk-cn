@@ -20,6 +20,7 @@ ToastRegion
 ├── Toast
 │   ├── ToastTitle
 │   ├── ToastDescription
+│   ├── ToastProgress
 │   ├── ToastAction
 │   └── ToastClose
 └── Toast
@@ -27,7 +28,7 @@ ToastRegion
     └── ToastDescription
 ```
 
-`ToastRegion` 通过 children 函数为队列中的每条提示渲染一个 `Toast`，最新在前。标题为提示命名，描述补充细节；空的 `ToastTitle`、`ToastDescription`、`ToastAction` 会自动显示提示数据里的文本，所以区域的渲染函数通常就是这几个部件。
+`ToastRegion` 通过 children 函数为队列中的每条提示渲染一个 `Toast`，最新在前，并把它们放进自己的列表（`ol`，`data-slot="toast-list"`）。标题为提示命名，描述补充细节；空的 `ToastTitle`、`ToastDescription`、`ToastAction` 会自动显示提示数据里的文本，所以区域的渲染函数通常就是这几个部件。
 
 ## 用法
 
@@ -64,13 +65,36 @@ function Example() {
 }
 ```
 
-`toast()` 不限于组件内调用，返回提示的 id。不传 children 时，区域用无样式部件渲染每条提示的标题、描述、动作与取消按钮。需要独立队列时用 `createToaster()` 创建，并作为 `toaster` 传给区域。
+`toast()` 不限于组件内调用，返回提示的 id；在服务端它什么都不做，所以请在浏览器里运行的代码中调用。不传 children 时，区域用无样式部件渲染每条提示的标题、描述、动作与取消按钮。需要独立队列时用 `createToaster()` 创建，并作为 `toaster` 传给区域。
 
 ## 类型、Promise 与更新
 
 `toast.success`、`.info`、`.warning`、`.error`、`.loading` 设置类型，提示以 `data-type` 暴露，供图标与配色使用。错误立即播报，其余类型等待停顿，可用 `priority` 改变；loading 提示会一直停留直到被更新或关闭。
 
-`toast.promise(promise, { loading, success, error })` 先显示加载提示，Promise 完成或失败后更新同一条；每条消息可以是字符串、带 description 或 action 的选项，或结果的函数。保留 `toast()` 返回的 id（或传入自己的 `id`）即可 `toast.update(id, options)` 更新、`toast.dismiss(id)` 关闭；`update` 返回提示是否还在，`dismiss()` 不带 id 关闭全部。
+想为每种类型显示图标，把每种类型的图标都放进提示里并标上类型（如 `data-show="success"`），再用一条 CSS 规则隐藏不匹配的，或用 Tailwind 的 `not-in-data-[type=…]` 变体：
+
+```css
+[data-slot="toast"]:not([data-type="success"]) [data-show="success"],
+[data-slot="toast"]:not([data-type="info"]) [data-show="info"],
+[data-slot="toast"]:not([data-type="warning"]) [data-show="warning"],
+[data-slot="toast"]:not([data-type="error"]) [data-show="error"],
+[data-slot="toast"]:not([data-type="loading"]) [data-show="loading"] {
+  display: none;
+}
+```
+
+```tsx
+<Toast>
+  <CircleCheckIcon className="not-in-data-[type=success]:hidden" />
+  <InfoIcon className="not-in-data-[type=info]:hidden" />
+  <TriangleAlertIcon className="not-in-data-[type=warning]:hidden" />
+  <OctagonXIcon className="not-in-data-[type=error]:hidden" />
+  <LoaderCircleIcon className="not-in-data-[type=loading]:hidden" />
+  <ToastTitle />
+</Toast>
+```
+
+`toast.promise(promise, { loading, success, error })` 先显示加载提示，Promise 完成或失败后更新同一条；每条消息可以是字符串、带 description 或 action 的选项，或结果的函数。把消息转交给 `toast.promise()` 的函数可以用 `ToastPromiseMessages<Content, Value>` 标注类型。保留 `toast()` 返回的 id（或传入自己的 `id`）即可 `toast.update(id, options)` 更新、`toast.dismiss(id)` 关闭；`update` 返回提示是否还在，`dismiss()` 不带 id 关闭全部。
 
 ```tsx
 toast.promise(save, {
@@ -103,9 +127,11 @@ toast("文件已删除", {
 
 ## 堆叠、位置与时长
 
-区域的 `side` 选 `top` / `bottom`，`align` 选 `start` / `center` / `end`（跟随书写方向）；向所在边滑动可关闭提示，非居中时向对齐的一端滑动也可以。`maxVisible` 限制同时显示的数量（默认 3），其余在队列中等待、计时器暂停；指针或焦点进入时堆叠展开，`expanded` 让它常开。
+区域的 `side` 选 `top` / `bottom`，`align` 选 `start` / `center` / `end`（跟随书写方向）；向所在边滑动可关闭提示，非居中时向对齐的一端滑动也可以。`maxVisible` 限制同时显示的数量（默认 3），其余在队列中等待、计时器暂停；指针或键盘焦点进入时堆叠展开，并且在你于指针下关闭一条提示、它还在播退场动画时保持展开，`expanded` 让它常开。
 
-`duration` 以毫秒设置显示时长，默认 5 秒，`Infinity` 停留到被关闭；可设在 toaster 或单条提示上。指针或焦点在区域内、页面隐藏或窗口失焦时计时暂停。`dismissible: false` 禁止滑动、Escape 与 Close 部件关闭，计时器与 `dismiss()` 仍然有效。
+`duration` 以毫秒设置显示时长，默认 5 秒，`Infinity` 停留到被关闭；可设在 toaster 或单条提示上。`duration` 为 0 或更小会立即关闭。指针或键盘焦点在区域内、页面隐藏或窗口失焦时计时暂停；在区域上传 `pauseOnHover={false}` 让计时器在指针下继续，`pauseOnWindowBlur={false}` 让它在窗口失焦时继续，键盘焦点在区域内与页面隐藏时始终暂停。`dismissible: false` 禁止滑动、Escape 与 Close 部件关闭，计时器与 `dismiss()` 仍然有效。
+
+`ToastProgress` 是随提示计时器走完的进度条：用 `--toast-duration` 做动画，在 `data-paused` 时暂停。更新重启计时器时它回到起点，晚挂载的进度条从已过去的时间开始，停留到被关闭的提示不显示。每条提示放一个。提示本身带 `--toast-duration`（计时时长）与 `data-paused`，但自己用它们做的进度条不会中途接上或重启。
 
 ```tsx
 <ToastRegion side="top" align="center" maxVisible={4} shortcut="alt+t">
@@ -125,7 +151,7 @@ const confirm = createConfirm({ overlays });
 
 ## 样式与状态
 
-各部件的 `data-slot` 为 `toast-region`、`toast`、`toast-action`、`toast-close`。区域带 `data-side` / `data-align` / `data-expanded` / `data-keyboard`；提示带 `data-type`、`data-front`（最新一条）、`data-expanded`、`data-starting-style` / `data-ending-style`，滑动时带 `data-swiping` 与 `data-swipe-direction`；动作与关闭按钮在 Promise 运行期间带 `data-pending`。
+各部件的 `data-slot` 为 `toast-region`、`toast-list`、`toast`、`toast-progress`、`toast-action`、`toast-close`。区域带 `data-side` / `data-align` / `data-expanded` / `data-keyboard`；提示带 `data-type`、`data-front`（最新一条）、`data-expanded`、`data-starting-style` / `data-ending-style`，滑动时带 `data-swiping` 与 `data-swipe-direction`；动作与关闭按钮在 Promise 运行期间带 `data-pending`；`ToastProgress` 在计时暂停时带 `data-paused`。提示位于区域的列表 `[data-slot="toast-list"]` 中而不是直接位于区域内，所以把 `display: flex`、`gap` 这类布局写在列表上；`web.css` 会这么做，并在底部时反转列方向，让最新提示最靠近边缘。
 
 堆叠布局靠 CSS 变量：区域上的 `--toast-front-height`（最新一条的高度）、`--toast-stack-height`（总高度）、`--toast-count`；每条提示上的 `--toast-index`（0 为最新）、`--toast-offset`（前方提示的高度和）、`--toast-height`（自身内容高度）、`--toast-swipe-x` / `--toast-swipe-y`（滑动位移）。
 
@@ -164,7 +190,7 @@ const confirm = createConfirm({ overlays });
 | `data` | `unknown` | 自定义渲染用的附加数据。 |
 | `onDismiss` | `(details) => void` | 关闭时触发，`details.cancel()` 可挽留。 |
 
-`ToastRegion` 的 props：`toaster`（`createToaster()` 的队列）、`side`、`align`、`maxVisible`、`expanded`、`shortcut`（默认 `F6`，`null` 关闭）、`pendingAnnouncement`（动作待决满 1 秒后的播报文案，按页面语言设置）、`aria-label`。`ToastAction` 可覆盖 `onAction` 与 `dismiss`；`ToastClose` 有 `action`。
+`ToastRegion` 的 props：`toaster`（`createToaster()` 的队列）、`side`、`align`、`maxVisible`、`expanded`、`shortcut`（默认 `F6`，`null` 关闭）、`pendingAnnouncement`（动作待决满 1 秒后的播报文案，按页面语言设置）、`pauseOnHover`、`pauseOnWindowBlur`、`container`（把区域渲染到别处，如 shadow root）、`aria-label`。children 收到 `{ toast, index, leaving }`，返回该条提示的标记。`ToastAction` 可覆盖 `onAction` 与 `dismiss`；`ToastClose` 有 `action`；`ToastProgress` 渲染 `div`，停留到被关闭的提示不渲染任何东西。
 
 ## 键盘与无障碍
 

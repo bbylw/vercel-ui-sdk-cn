@@ -94,7 +94,7 @@ function Example() {
 
 ## 样式与状态
 
-`Label` 无样式，只有一个 `data-slot="label"`，本身不带校验等状态属性（那些属于 `FieldLabel`）。双击标签不会选中文本，因此无需额外写 `user-select: none`：
+`Label` 无样式，只有一个 `data-slot="label"`，本身不带校验等状态属性（那些属于 `FieldLabel`）。双击标签不会选中文本，因此无需额外写 `user-select: none`。`Label` 渲染 `<label>` 时，浏览器会把它的 `:hover` 与 `:active` 传给它所标注的输入框或按钮（如复选框），所以复选框自己的 `:hover` 样式会跟随标签；用 `render` 换成 `<span>` 等其他元素时不会传递，此时请从标签选择控件，如 `[data-slot="label"]:hover [data-slot="checkbox"]`：
 
 ```css
 [data-slot="label"] {

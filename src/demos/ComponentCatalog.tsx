@@ -87,6 +87,7 @@ export const CATEGORIES: Category[] = [
 			c("resizable", "可调整大小"),
 			c("scroll-area", "滚动区域"),
 			c("segmented-control", "分段控件"),
+			c("stepper", "步骤条"),
 			c("tabs", "标签页"),
 			c("toolbar", "工具栏"),
 			c("tree", "树形视图"),
@@ -127,7 +128,7 @@ export function ComponentCatalog() {
 							<SearchIcon className="h-4 w-4" />
 						</span>
 						<ComboboxInput
-							placeholder="搜索 55 个组件…  试试「选择器」或 select"
+							placeholder="搜索 56 个组件…  试试「选择器」或 select"
 							className="h-12 w-full rounded-xl border border-border-strong bg-card ps-10 pe-11 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground hover:border-brand focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
 						/>
 						<ComboboxTrigger

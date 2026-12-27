@@ -90,7 +90,7 @@ function Example() {
 
 ## 样式与状态
 
-用 `data-selected` 表示选中、`data-highlighted` 表示焦点；当选择不跟随焦点时，两者可能落在不同选项上。列表带 `data-orientation`（`vertical` / `horizontal`）、`data-disabled`、`data-readonly`、`data-required`；选项带 `data-selected`、`data-highlighted`、`data-disabled`（禁用项仍可聚焦）。指示器继承 `data-selected`，`keepMounted` 让它在未选中时也留在页面里以便两态做动画：
+用 `data-selected` 表示选中、`data-highlighted` 表示焦点；当选择不跟随焦点时，两者可能落在不同选项上。列表带 `data-orientation`（`vertical` / `horizontal`）、`data-disabled`、`data-readonly`、`data-required`，`data-modality="keyboard"` 区分键盘与指针高亮；选项带 `data-selected`、`data-highlighted`、`data-disabled`（禁用项仍可聚焦）。指示器继承 `data-selected`，`keepMounted` 让它在未选中时也留在页面里以便两态做动画：
 
 ```css
 [data-slot="listbox-item"][data-highlighted] {

@@ -55,6 +55,9 @@ describe("ComponentCatalog", () => {
 		expect(screen.getByRole("link", { name: /^对话框dialog$/ }).getAttribute("href")).toBe(
 			"/docs/components/dialog",
 		);
+		expect(screen.getByRole("link", { name: /^步骤条stepper$/ }).getAttribute("href")).toBe(
+			"/docs/components/stepper",
+		);
 	});
 });
 

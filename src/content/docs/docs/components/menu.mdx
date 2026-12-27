@@ -59,6 +59,19 @@ function Example() {
 </MenuSub>
 ```
 
+## 箭头
+
+`MenuArrow` 放在内容里指向触发器。它跟随菜单实际落在的一侧（含翻转后），并带相同的 `data-side`。`sideOffset` 从菜单自身边缘量起，所以要把箭头高度加进去；`arrowPadding` 让箭头远离圆角。
+
+```tsx
+<MenuContent sideOffset={12} arrowPadding={8}>
+  <MenuArrow />
+  {/* 菜单项 */}
+</MenuContent>
+```
+
+菜单的箭头伸出内容外时保持 overflow 可见；长菜单需要滚动就把项放进内部滚动元素。屏幕阅读器与方向键会跳过箭头。sheet 里没有可指向的目标，不渲染箭头；上下文菜单以指针处为角打开，不要放箭头。
+
 ## 复选项与单选组
 
 `MenuCheckboxItem` 各自独立切换，默认选中后菜单保持打开；`checked` + `onCheckedChange` 受控，`defaultChecked` 非受控。`MenuRadioGroup` 里 `MenuRadioItem` 单选一个值，`value` / `defaultValue` / `onValueChange` 同理，`name` 用于在根回调里识别组。`MenuItemIndicator` 渲染勾选标记，`keepMounted` 在未选中时保留占位。`closeOnSelect` 可改变两类项的默认开合行为。
@@ -100,9 +113,9 @@ function Example() {
 
 ## 样式与状态
 
-各部件的 `data-slot` 为 `menu-trigger`、`menu-context-trigger`、`menu-content`、`menu-item`、`menu-checkbox-item`、`menu-radio-item`、`menu-item-indicator`、`menu-item-icon` 等：
+各部件的 `data-slot` 为 `menu-trigger`、`menu-context-trigger`、`menu-content`、`menu-item`、`menu-checkbox-item`、`menu-radio-item`、`menu-item-indicator`、`menu-item-icon`、`menu-sub-trigger`、`menu-arrow` 等：
 
-- 内容：`data-open` / `data-closed`、`data-starting-style` / `data-ending-style`、`data-side`（实际落点）、`data-nested`（子菜单）、`data-presentation="popover" | "sheet"`、`data-has-icons`。
+- 内容：`data-open` / `data-closed`、`data-starting-style` / `data-ending-style`、`data-side`（实际落点）、`data-nested`（子菜单）、`data-presentation="popover" | "sheet"`、`data-has-icons`、`data-modality="keyboard"`（区分键盘与指针高亮）。
 - 项：`data-highlighted`（键盘或指针高亮）、`data-disabled`、`data-pending`、`data-destructive`、`data-has-icon`。
 - 复选与单选项及其指示器：`data-checked` / `data-unchecked`。
 
@@ -130,7 +143,7 @@ function Example() {
 | --- | --- | --- |
 | `open` / `defaultOpen` | `boolean` | 受控 / 非受控的开合状态。 |
 | `onOpenChange` | `(open, details) => void` | 开合变更，`details.reason` 与 `cancel()`。 |
-| `onAction` | `(value, details) => unknown` | 普通项运行时回调；返回 Promise 进入待决态。 |
+| `onAction` | `(value, details) => unknown` | 普通项运行时回调；`details.source` 说明如何选中（如 `"agent"`）；返回 Promise 进入待决态。 |
 | `items` | `MenuData` | 数据驱动的菜单，自动渲染并注册快捷键。 |
 | `itemShortcuts` | `boolean` | 数据菜单关闭时是否运行项的快捷键。 |
 | `loop` | `boolean` | 方向键是否首尾循环。 |
@@ -140,7 +153,7 @@ function Example() {
 | `presentation` | `"popover" \| "sheet" \| "auto"` | 呈现方式，按每次打开决定。 |
 | `controller` | `MenuController` | 用 `createMenuController()` 创建。 |
 
-`MenuContent` 另有 `side`、`align`、`sideOffset`、`alignOffset`、`collisionPadding`、`anchor`、`finalFocus`、`keepMounted`、`container`；`MenuItem` 有 `value`、`label`、`disabled`、`destructive`、`shortcut`、`closeOnSelect`、`onSelect`。
+`MenuContent` 另有 `side`、`align`、`sideOffset`、`alignOffset`、`collisionPadding`、`arrowPadding`、`anchor`、`finalFocus`、`keepMounted`、`container`；`MenuItem` 有 `value`、`label`、`disabled`、`destructive`、`shortcut`、`closeOnSelect`、`onSelect`（`(event, { source })`）；`MenuArrow` 从菜单实际落点一侧指向触发器，渲染 `div`。
 
 ## 键盘与无障碍
 

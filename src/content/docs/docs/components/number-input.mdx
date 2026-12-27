@@ -19,7 +19,7 @@ NumberInput
     └── NumberInputIncrement
 ```
 
-`NumberInput` 持有数值；`NumberInputGroup` 是输入框与步进按钮的外框；`NumberInputControl` 渲染真正的文本输入；`NumberInputDecrement` 与 `NumberInputIncrement` 减一或加一，按住会连续步进。`NumberInputScrubArea` 可选，拖拽它即可改值。输入合法且在范围内的文本会立即更新值；`Enter` 或失焦时提交：解析文本、夹到边界、对齐到 `step`、再格式化显示。输入为空时值是 `null`。
+`NumberInput` 持有数值；`NumberInputGroup` 是输入框与步进按钮的外框；`NumberInputControl` 渲染真正的文本输入；`NumberInputDecrement` 与 `NumberInputIncrement` 减一或加一，按住会连续步进。`NumberInputScrubArea` 可选，拖拽它即可改值。输入合法且在范围内的文本会立即更新值；`Enter` 或失焦时提交：解析文本、夹到边界、对齐到 `step`、再格式化显示。输入为空时值是 `null`。输入框获得焦点时，文本不显示分组分隔符（`1,234` 显示为 `1234`），数字可在任意位置键入或删除；在地区不使用该分隔符的位置出现分隔符（如英文里的 `12,5`）不算数字，提交时文本会恢复为当前值。
 
 ## 用法
 

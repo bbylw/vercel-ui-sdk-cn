@@ -79,11 +79,11 @@ function Example() {
 
 ## 约束、语言与受控
 
-`min` / `max` 限定可选日期，`unavailable` 接受与日历相同的匹配器（ISO 日期、`{ from, to }`、`{ weekday: [0, 6] }`、`{ before }`、`{ after }` 或函数），不可用日仍可聚焦以便键盘用户听到。`locale`、`weekStartsOn`、`weekdayFormat`、`monthFormat`、`fixedWeeks`、`showOutsideDays` 控制语言与布局。值用 `value` / `onValueChange` 受控（范围在两端都设好后才变更一次），月份用 `month` / `onMonthChange`，开合用 `open` / `onOpenChange`，`details.cancel()` 可拦截。`createDatePickerController()` 创建的控制器提供 `getValue / setValue / clear / getMonth / setMonth / previous / next / focus / open / close / toggle / isOpen`。参见[控制器](/docs/concepts/controllers)。
+`min` / `max` 限定可选日期，`unavailable` 接受与日历相同的匹配器（ISO 日期、`{ from, to }`、`{ weekday: [0, 6] }`、`{ before }`、`{ after }` 或函数），不可用日仍可聚焦以便键盘用户听到。超出这些规则的日期在键入时或选择器已持有它时（如 `min` 之前的默认值）都算无效，无效日期会阻止表单提交；预设若包含这样的日期则禁用，控制器也会拒绝。`locale`、`weekStartsOn`、`weekdayFormat`、`monthFormat`、`fixedWeeks`、`showOutsideDays` 控制语言与布局。值用 `value` / `onValueChange` 受控（范围在两端都设好后才变更一次），月份用 `month` / `onMonthChange`，开合用 `open` / `onOpenChange`，`details.cancel()` 可拦截。`createDatePickerController()` 创建的控制器提供 `getValue / setValue / clear / getMonth / setMonth / previous / next / focus / open / close / toggle / isOpen`。参见[控制器](/docs/concepts/controllers)。
 
 ## 样式与状态
 
-弹出层就地渲染进浏览器顶层。根带 `data-mode`（`single` / `range`）、`data-open` / `data-closed`、`data-disabled`、`data-readonly`；无效输入在该输入与根上设 `data-invalid`。触发器带 `data-open`，预设带 `data-selected`，清除带 `data-empty`，内容带 `data-starting-style` / `data-ending-style` 与 `data-presentation`。日历日带[日历的状态属性](/docs/components/calendar)。`DatePickerContent` 暴露 `--anchor-width`、`--available-height`、`--transform-origin`：
+弹出层就地渲染进浏览器顶层。根带 `data-mode`（`single` / `range`）、`data-open` / `data-closed`、`data-disabled`、`data-readonly`；根、输入框、触发器与清除按钮都带 `data-disabled`；无效输入在该输入与根上设 `data-invalid`。触发器带 `data-open`，预设带 `data-selected`，清除带 `data-empty`，内容带 `data-starting-style` / `data-ending-style` 与 `data-presentation`。日历日带[日历的状态属性](/docs/components/calendar)。`DatePickerContent` 暴露 `--anchor-width`、`--available-height`、`--transform-origin`：
 
 ```css
 [data-slot="date-picker-content"] {

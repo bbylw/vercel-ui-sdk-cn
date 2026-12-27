@@ -29,7 +29,7 @@ editor.isOpen();
 
 确认对话框有两种用法，都能在事件处理器里 `await` 一个布尔答案。
 
-**共享 confirm**：直接导入 `confirm`，它自带一个渲染到 `<OverlayHost />` 的对话框，适合「标题 + 描述 + 确认」这类标准问法。整个应用放一个 `OverlayHost` 即可：
+**共享 confirm**：直接导入 `confirm`，它自带一个渲染到 `<OverlayHost />` 的对话框，适合「标题 + 描述 + 确认」这类标准问法。整个应用放一个 `OverlayHost` 即可。传 `{ signal }` 可撤回不再需要回答的问题：signal 中止时 resolve `false`，已打开的对话框关闭，排队中的提问移出队列：
 
 ```tsx
 import { confirm } from "@ui-sdk/react/alert-dialog";

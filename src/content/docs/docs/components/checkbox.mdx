@@ -161,7 +161,7 @@ const [checked, setChecked] = React.useState<CheckedState>(false);
 | `Space` | 勾选或取消，半选则变为勾选 |
 | `Enter` | 提交所在表单（不会切换勾选） |
 
-`Checkbox` 渲染一个带 `checkbox` 角色的按钮，外加一个参与表单的隐藏原生复选框，遵循 WAI-ARIA 复选框模式；半选时 `aria-checked="mixed"`。分组父项遵循其混合复选框示例，用 `aria-controls` 关联子项。点击标签、点击包裹它的 label 都只切换一次。
+`Checkbox` 渲染一个带 `checkbox` 角色的按钮，外加一个参与表单的隐藏原生复选框，遵循 WAI-ARIA 复选框模式；半选时 `aria-checked="mixed"`。用 `render` 换元素时请渲染按钮或其他非 `<input>` 的元素，因为复选框会自己渲染隐藏的原生复选框参与表单。分组父项遵循其混合复选框示例，用 `aria-controls` 关联子项。点击标签、点击包裹它的 label 都只切换一次。
 
 ## 相关组件
 

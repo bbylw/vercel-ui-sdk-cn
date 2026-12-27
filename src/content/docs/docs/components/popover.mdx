@@ -83,7 +83,7 @@ function Example() {
 </PopoverContent>
 ```
 
-`PopoverArrow` 跟随实际落点一侧（含翻转后），带相同的 `data-side`；够不到触发器中点时带 `data-arrow-clamped`。箭头伸出面板外，保持外层 overflow 可见；正文要滚动就放在内部元素上。
+`sideOffset` 从弹出框自身边缘量起，所以要把箭头的高度加进去。`PopoverArrow` 跟随实际落点一侧（含翻转后），带相同的 `data-side`；够不到触发器中点时带 `data-arrow-clamped`。箭头伸出面板外，保持外层 overflow 可见；正文要滚动就放在内部元素上。
 
 ## 模态、焦点与悬停打开
 

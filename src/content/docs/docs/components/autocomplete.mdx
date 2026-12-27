@@ -50,7 +50,7 @@ function Example() {
 }
 ```
 
-键入后按 `ArrowDown` 再按 `Enter` 填入高亮项，也可以保留不在列表里的文本。
+键入后按 `Enter` 填入高亮项，也可以保留不在列表里的文本。
 
 ## 过滤与关键词
 
@@ -74,7 +74,7 @@ function Example() {
 
 ## 内联补全与自动高亮
 
-`inlineComplete` 用第一条以键入文本开头的建议补全其余部分，补出的文本处于选中态：`End` 或 `ArrowRight` 接受，`Backspace` 或 `Escape` 撤销，方向键填入它们高亮的建议。`autoHighlight` 在键入时高亮第一条，使 `Enter` 直接选中它；`openOnFocus` 让字段获得焦点时就展开（如最近搜索）：
+`inlineComplete` 用第一条以键入文本开头的建议补全其余部分，补出的文本处于选中态：`End` 或 `ArrowRight` 接受，`Backspace` 或 `Escape` 撤销，方向键填入它们高亮的建议。键入时默认高亮第一条匹配，使 `Enter` 直接选中它；传 `autoHighlight={false}` 则在高亮前不选中任何项，直到方向键或指针移动。`openOnFocus` 让字段获得焦点时就展开（如最近搜索）：
 
 ```tsx
 <Autocomplete inlineComplete autoHighlight>
@@ -88,7 +88,7 @@ function Example() {
 
 ## 高亮匹配文本
 
-`AutocompleteItemText` 标出匹配的文字，按当前语言忽略大小写与重音。它的状态暴露匹配分段 `segments`，可自行渲染，例如把匹配段加粗：
+`AutocompleteItemText` 标出匹配的文字，按当前语言忽略大小写与重音。它的状态暴露匹配分段 `segments`，可自行渲染，例如把匹配段加粗。当 `filter={false}`（例如服务端已匹配的结果）时，列表无法知道条目如何匹配，需用 `@ui-sdk/core` 的 `matchRanges` 与 `matchSegments` 自行标记文本：
 
 ```tsx
 <AutocompleteItem value="Blueberry">
@@ -106,7 +106,7 @@ function Example() {
 
 把整套候选作为 `items` 传入，组件替你渲染并过滤，无需写出每一项；`emptyItems` 在字段为空时改显示另一组（如最近搜索，配合 `openOnFocus`）。分组用 `{ type: "group", label, items }`，分隔用 `{ type: "separator" }`，也可用 `AutocompleteGroup`、`AutocompleteGroupLabel`、`AutocompleteSeparator` 手写 markup。
 
-服务端搜索时设 `filter={false}` 保留返回结果，用 `status`（`"idle" | "loading" | "error"`）驱动 `AutocompleteEmpty` 与 `AutocompleteStatus`，加载中给列表设 `aria-busy`；`onLoadMore` 在高亮或滚动到最后一项时触发以加载下一页，`announcement` 自定义键入停顿后屏幕阅读器听到的内容。搜索框场景用 `submitOnSelect` 让选中即提交，`onSubmit(value, { event })` 在无高亮项按 `Enter` 或选中后运行，随后外层表单提交（除非 `preventDefault()`）。
+服务端搜索时设 `filter={false}` 保留返回结果，用 `status`（`"idle" | "loading" | "error"`）驱动 `AutocompleteEmpty` 与 `AutocompleteStatus`，加载中给列表设 `aria-busy`；`onLoadMore` 在高亮或滚动到最后一项时触发以加载下一页，`announcement` 自定义键入停顿后屏幕阅读器听到的内容。搜索框场景用 `submitOnSelect` 让选中即提交，并设 `autoHighlight={false}` 让 `Enter` 按键入的文本搜索，即使它与某条建议匹配；`onSubmit(value, { event })` 在无高亮项按 `Enter` 或选中后运行，随后外层表单提交（除非 `preventDefault()`）。
 
 ## 样式与状态
 
@@ -140,7 +140,7 @@ function Example() {
 - `open` / `defaultOpen` / `onOpenChange`：单独控制建议的开合。
 - `items` / `emptyItems`（`ListData<string>`）：作为数据的建议 / 空字段时的建议。
 - `filter`（`"contains" | "startsWith" | "fuzzy" | 函数 | false`）：过滤方式。
-- `inlineComplete` / `autoHighlight` / `openOnFocus` / `submitOnSelect`（`boolean`）：内联补全、自动高亮、聚焦展开、选中即提交。
+- `inlineComplete` / `autoHighlight` / `openOnFocus` / `submitOnSelect`（`boolean`）：内联补全、自动高亮（默认开）、聚焦展开、选中即提交。
 - `status`（`AsyncOptionsStatus`）、`onSubmit`、`onLoadMore`、`announcement`：异步与搜索。
 - `name` / `required` / `disabled` / `readOnly`：表单提交与可用性。
 - `controller`（`object`）：用 `createAutocompleteController()` 创建，提供 `open / close / toggle / setValue / getValue / clear / focus / isOpen`。

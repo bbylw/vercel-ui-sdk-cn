@@ -66,6 +66,55 @@ import {
 渲染项列表时用 `key={item.value}` 或稳定 id，不要用数组下标。下标 key 会在过滤、排序时错配状态与焦点。
 </Aside>
 
+## 给部件统一加属性
+
+设计系统常在自己的组件里包住 ui-sdk 组件并给每个部件加类名。你可以为每个部件包一层自己的组件，代价是页面上每个部件多一个组件；`PartAttributesProvider` 不增加组件就能把 props 交给部件。把它渲染在根外面，传入原语和一个函数：
+
+```tsx title="app-tabs.tsx"
+"use client";
+
+import { tabs } from "@ui-sdk/core/tabs";
+import {
+  PartAttributesProvider,
+  type PartAttributes,
+} from "@ui-sdk/react/primitive";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
+
+const classes: Record<string, string> = {
+  list: "flex gap-1 border-b border-neutral-200",
+  tab: "px-3 py-1.5 text-sm data-selected:font-medium",
+  panel: "pt-4",
+};
+
+const themed: PartAttributes<typeof tabs> = (slot, props) => ({
+  ...props,
+  className: [classes[slot], props.className].filter(Boolean).join(" "),
+});
+
+function AppTabs() {
+  return (
+    <PartAttributesProvider primitive={tabs} attributes={themed}>
+      <Tabs defaultValue="account">
+        <TabsList>
+          <TabsTab value="account">账户</TabsTab>
+          <TabsTab value="password" className="ms-auto">
+            密码
+          </TabsTab>
+        </TabsList>
+        <TabsPanel value="account">你的账户。</TabsPanel>
+        <TabsPanel value="password">你的密码。</TabsPanel>
+      </Tabs>
+    </PartAttributesProvider>
+  );
+}
+
+export { AppTabs };
+```
+
+函数在部件渲染时运行，收到部件的 slot（如 `"list"` 或 `"tab-icon"`）与传给部件的 props（含 children）。写成状态函数的 `className` 或 `style` 会以解析后的值到达；函数返回的内容会替换它们，所以展开 `props` 才能保留。部件的 children、`ref` 与 `render` 即使函数漏掉也会保留。上例第二个标签同时得到主题类名与 `ms-auto`。
+
+它作用于该原语在其中的每个部件，包括根。离部件最近的 provider 生效，所以根与部件之间的组件可以给它们自己的属性；其他原语的部件不受影响，面板里的 `Button` 保留自己的。通过控制器连接的触发器使用其根周围的 provider（根渲染之后）。把函数放在组件外或 memo 起来，部件才会只在函数变化时重新渲染。
+
 ## 自己造一个部件
 
 需要的组件不在库里时，用 `@ui-sdk/core` 的同一批行为自己组合，得到一致的键盘、焦点、服务端渲染与 RTL 支持。参见[行为与自定义组件](/docs/core)。

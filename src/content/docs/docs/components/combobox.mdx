@@ -64,7 +64,7 @@ function Example() {
 }
 ```
 
-键入「as」找到 Astro，按 `ArrowDown` 高亮再按 `Enter` 选中。可加 `ComboboxTrigger` 作为开合按钮。
+键入「as」找到 Astro，按 `Enter` 选中。可加 `ComboboxTrigger` 作为开合按钮。输入框也可以放进弹出层，由显示当前值的按钮打开：按钮留在 Tab 顺序里，删除搜索文本会保留已选值。放进[字段](/docs/components/field)时，字段为输入框提供名称、描述与错误；输入框位于内容里时，字段改为描述并命名触发器（除非触发器自带 `aria-label`）。
 
 ## 多选与芯片
 
@@ -111,11 +111,11 @@ function Example() {
 </ComboboxCreate>
 ```
 
-若建议只是可选（类似 datalist），用 `allowCustomValue`：无高亮项按 `Enter` 或列表关闭时，未匹配文本本身成为值，但不会在集合里新建项。
+若建议只是可选（类似 datalist），用 `allowCustomValue`：无高亮项按 `Enter` 或列表关闭时，未匹配文本本身成为值，但不会在集合里新建项。此时键入默认不高亮任何项，`Enter` 会保留键入的文本。
 
 ## 过滤、分组与异步
 
-`filter` 控制键入如何收窄列表：`"contains"`、`"startsWith"`、自定义函数（数值结果还用于排序），或 `false` 保留全部（服务端已过滤）。把整套选项作为 `items` 传入即由组件渲染并过滤，`emptyItems` 在输入为空时改显示最近选择；分组用 `{ type: "group", label, items }` 或 `ComboboxGroup` / `ComboboxGroupLabel`。`autoHighlight` 键入时高亮第一条匹配（`"always"` 还在打开时高亮已选或首项；`"selected"` 仅在打开时高亮已选项，未选中时不高亮）。异步搜索用 `status` 驱动 `ComboboxStatus` 与 `ComboboxEmpty`，`onLoadMore` 在到达最后一项时加载下一页，`announcement` 自定义屏幕阅读器播报。
+`filter` 控制键入如何收窄列表：`"contains"`、`"startsWith"`、自定义函数（数值结果还用于排序），或 `false` 保留全部（服务端已过滤）。把整套选项作为 `items` 传入即由组件渲染并过滤，`emptyItems` 在输入为空时改显示最近选择；分组用 `{ type: "group", label, items }` 或 `ComboboxGroup` / `ComboboxGroupLabel`。键入时默认高亮第一条匹配，使 `Enter` 直接选中它；`autoHighlight="always"` 还在打开时高亮已选或首项，`"selected"` 仅在打开时高亮已选项，未选中时不高亮，`autoHighlight={false}` 则在高亮前不选中任何项，直到方向键或指针移动（`allowCustomValue` 时默认关闭，`Enter` 保留键入文本）。`ComboboxItemText` 标出匹配文字；当 `filter={false}`（服务端已匹配的结果）时列表无法知道条目如何匹配，需用 `@ui-sdk/core` 的 `matchRanges` 与 `matchSegments` 自行标记。异步搜索用 `status` 驱动 `ComboboxStatus` 与 `ComboboxEmpty`（`ComboboxEmpty` 只在一次加载结束且没有结果时显示），`onLoadMore` 在到达最后一项时加载下一页，`announcement` 自定义屏幕阅读器播报。
 
 ## 受控与控制器
 
@@ -154,7 +154,7 @@ function Example() {
 - `query` / `defaultQuery` / `onQueryChange`（`string`）：输入框文本（查询）；`onQueryChange` 的 `details.composing` 指示输入法是否仍在组合中。
 - `open` / `defaultOpen` / `onOpenChange`：列表开合。
 - `items` / `emptyItems`（`ListData<T>`）、`filter`（`ListFilter<T>`）：选项数据与过滤。
-- `maxSelected`（`number`）、`keepQuery`（`boolean`）、`autoHighlight`（`"always" | "selected" | boolean`）、`allowCustomValue`（`boolean`）。
+- `maxSelected`（`number`）、`keepQuery`（`boolean`）、`autoHighlight`（`"always" | "selected" | boolean`，默认开，`allowCustomValue` 时默认关）、`allowCustomValue`（`boolean`）。
 - `itemToValue` / `itemToLabel` / `isItemEqualToValue`：对象值的标识、标签与相等比较。
 - `status`、`onLoadMore`、`announcement`、`onHighlight`：异步与播报。
 - `name` / `required` / `disabled` / `readOnly`：表单提交与可用性。

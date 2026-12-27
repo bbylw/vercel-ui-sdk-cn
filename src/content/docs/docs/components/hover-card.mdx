@@ -68,22 +68,27 @@ function Example() {
 ```tsx
 const profile = createHoverCardController<Person>();
 
-{people.map((person) => (
-  <HoverCardTrigger
-    key={person.handle}
-    controller={profile}
-    payload={person}
-    href={person.url}
-  >
-    {person.name}
-  </HoverCardTrigger>
-))}
-
-<HoverCard controller={profile}>
-  <HoverCardContent<Person>>
-    {(state) => <p>{state.payload?.bio}</p>}
-  </HoverCardContent>
-</HoverCard>
+function People({ people }: { people: Person[] }) {
+  return (
+    <>
+      {people.map((person) => (
+        <HoverCardTrigger
+          key={person.handle}
+          controller={profile}
+          payload={person}
+          href={person.url}
+        >
+          {person.name}
+        </HoverCardTrigger>
+      ))}
+      <HoverCard controller={profile}>
+        <HoverCardContent<Person>>
+          {(state) => <p>{state.payload?.bio}</p>}
+        </HoverCardContent>
+      </HoverCard>
+    </>
+  );
+}
 ```
 
 卡片里可以有自己的链接：从链接 Tab 会进入打开的卡片，越过卡片末尾则继续到链接之后的页面，焦点离开卡片即关闭。

@@ -60,7 +60,7 @@ import { Rating, RatingItem } from "@ui-sdk/react/rating";
 
 ## 指针预览与清除
 
-指针在星星上移动时会预览它下面的分数：`--rating-fill` 跟随指针，`data-highlighted` 标记预览覆盖到的星星，移开后恢复显示真实分数。触屏没有预览，轻点直接落分。
+指针在星星上移动时会预览它下面的分数：`--rating-fill` 跟随指针，`data-highlighted` 标记预览覆盖到的星星，移开后恢复显示真实分数。触屏没有预览，轻点直接落分。传 `previewOnHover={false}` 可在指针移动时继续显示当前分数而不预览。
 
 `deselectable` 允许清除分数：再次点击已选中的那颗星，或在它上面按 `Space`，值回到 `null`。
 
@@ -122,6 +122,7 @@ const [value, setValue] = React.useState<number | null>(null);
 | `max` | `number` | 星星数量。 |
 | `step` | `number` | 最小变化量，以星为单位，`0.5` 即半星。 |
 | `deselectable` | `boolean` | 再次点击已选中的星可清除分数。 |
+| `previewOnHover` | `boolean` | 指针悬停时是否预览分数，默认开。 |
 | `readOnly` / `disabled` | `boolean` | 只读展示、完全禁用。 |
 | `required` | `boolean` | 没有分数时阻止提交。 |
 | `name` / `form` | `string` | 提交字段名（不传则不提交）与关联表单 id。 |

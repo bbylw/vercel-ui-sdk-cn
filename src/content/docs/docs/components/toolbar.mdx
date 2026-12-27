@@ -2,7 +2,7 @@
 title: "工具栏"
 description: "Toolbar 把按钮、开关、菜单和输入框收进一个 Tab 停靠点：方向键漫游焦点、控件保留自己的按键，遵循 WAI-ARIA toolbar 模式。"
 sidebar:
-  order: 79
+  order: 80
 ---
 
 `Toolbar`（工具栏）把编辑器、画布或表格的一组控件收在一起：`Tab` 只进入一次，方向键在按钮、开关、菜单触发器和输入框之间移动。它是控件的容器而不是导航，站点链接分组用[导航菜单](/docs/components/navigation-menu)。
@@ -20,7 +20,7 @@ Toolbar
 └── ToolbarInput
 ```
 
-按钮、链接、输入框直接放进工具栏；`ToolbarGroup` 给一组相关控件命名，`ToolbarSeparator` 在组之间画分隔线。`Toggle` / `ToggleGroup`（来自 `@ui-sdk/react/toggle`）自行加入工具栏导航，菜单和选择器触发器经 `ToolbarButton` 加入。根用 `aria-label` 命名，纯图标控件各自带 `aria-label`。
+按钮、链接、输入框直接放进工具栏；`ToolbarGroup` 给一组相关控件命名，`ToolbarSeparator` 在组之间画分隔线。`Toggle` / `ToggleGroup`（来自 `@ui-sdk/react/toggle`）与 `SegmentedControl`（来自 `@ui-sdk/react/segmented-control`）自行加入工具栏导航，菜单和选择器触发器经 `ToolbarButton` 加入。根用 `aria-label` 命名，纯图标控件各自带 `aria-label`。
 
 ## 用法
 
@@ -41,7 +41,7 @@ function Example() {
 
 ## 开关与菜单
 
-工具栏里的 `ToggleGroup` 不再增加 Tab 停靠点：方向键只移动焦点、绝不按下开关，`Enter` / `Space` 才按下聚焦的开关。
+工具栏里的 `ToggleGroup` 不再增加 Tab 停靠点：方向键只移动焦点、绝不按下开关，`Enter` / `Space` 才按下聚焦的开关。`SegmentedControl` 以同样方式加入：方向键只移动焦点，`Enter` / `Space` 选中聚焦项。
 
 ```tsx
 <Toolbar aria-label="段落">
@@ -145,7 +145,7 @@ useShortcut("alt+f10", () => toolbar.focus(), { allowInInput: true });
 
 - `Tab` 进入唯一的停靠点，再按离开；`Shift+Tab` 从工具栏之后回到该停靠点。
 - 横向用 `ArrowRight` / `ArrowLeft`，纵向用 `ArrowDown` / `ArrowUp` 移动焦点；`Home` / `End` 到首末项，字段内除外。
-- `Enter` / `Space` 激活按钮或开关、打开弹层；移动焦点永远不会按下开关。
+- `Enter` / `Space` 激活按钮、开关或分段项，或打开弹层；移动焦点永远不会按下开关或选中分段控件项。
 - 控件保留自己的按键：`ArrowDown` 打开菜单，数字框用上下键步进，文本框保留光标键。
 - RTL 下左右键互换；禁用项可聚焦、报告 `aria-disabled` 且不动作。
 

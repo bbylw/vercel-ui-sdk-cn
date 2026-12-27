@@ -70,6 +70,25 @@ const [open, setOpen] = React.useState(false);
 
 命令自身的 `shortcut`（如 `"mod+p"`）在列表挂载期间随时可运行，即使被搜索过滤隐藏；`CommandShortcut` 显示当前平台的按键。
 
+## 放进弹出框
+
+把 Command 放进[弹出框](/docs/components/popover)就是一个可搜索的菜单，命令运行后关闭它。弹出框从触发器取名，负责 dismiss 并把焦点还给触发器：
+
+```tsx
+const palette = createPopoverController();
+
+<Popover controller={palette}>
+  <PopoverTrigger>操作</PopoverTrigger>
+  <PopoverContent>
+    <Command onAction={(value) => { run(value); palette.close(); }}>
+      <CommandInput aria-label="搜索操作" />
+      <CommandEmpty>没有匹配的操作。</CommandEmpty>
+      <CommandList>{/* 命令 */}</CommandList>
+    </Command>
+  </PopoverContent>
+</Popover>;
+```
+
 ## 过滤与关键词
 
 `filter` 默认 `"fuzzy"`（`nf` 能匹配「New file」），还可用 `"contains"`、`"startsWith"`、返回分数或布尔的自定义函数（0 隐藏，分数越高越靠前），或 `false` 保留服务端已过滤的结果。`keywords` 添加同义词而不改变标签；`CommandItemText` 会标记命中的文字片段。
@@ -102,13 +121,14 @@ const [open, setOpen] = React.useState(false);
 
 服务端搜索用 `useAsyncOptions`（`@ui-sdk/react/async-options`）：`onQueryChange` 里调 `setQuery()`，渲染返回的 items，传 `status` 并设 `filter={false}`。`CommandStatus` 描述加载与失败，加载中列表带 `aria-busy`；`onLoadMore` 在滚动或高亮到达末尾时请求下一页。
 
-`onAction` 或命令的 `onSelect` 返回 Promise 时，命令进入待决态：带 `data-pending`、`aria-busy`、`aria-disabled`，重复按下不会再次运行；reject 会写入命令的 `error` 状态，下次运行时清除。`onSelect` 先于 `onAction`，对其事件 `preventDefault()` 可跳过动作。
+`onAction` 或命令的 `onSelect` 返回 Promise 时，命令进入待决态：带 `data-pending`、`aria-busy`、`aria-disabled`，重复按下不会再次运行；reject 会写入命令的 `error` 状态，下次运行时清除。`onSelect` 先于 `onAction`，收到 `(event, { source })`，对其事件 `preventDefault()` 可跳过动作。
 
 ## 样式与状态
 
 各部件的 `data-slot` 为 `command`、`command-input`、`command-list`、`command-item`、`command-empty`、`command-status` 等：
 
 - 命令：`data-highlighted`（当前高亮，Enter 运行它）、`data-disabled`、`data-pending`、`data-has-icon`。
+- 根：`data-modality="keyboard"` 区分键盘与指针高亮。
 - 列表：内部有图标部件时带 `data-has-icons`，便于给无图标的命令留出对齐空间。
 - 根与空态、状态：`status="loading"` 时带 `data-loading`；空态无匹配时带 `data-empty`。
 - 文本：`CommandItemText` 命中搜索时带 `data-matched`。
@@ -136,7 +156,7 @@ Command 不是弹出层，没有锚点变量；给列表限高并滚动即可，
 | `onValueChange` | `(value, details) => void` | 高亮变化；`details.index` 供虚拟列表滚动。 |
 | `query` / `onQueryChange` | `string` / `(query, details) => void` | 搜索文本及其变更；`details.composing` 指示输入法是否仍在组合中。 |
 | `pages` / `onPagesChange` | `string[]` / `(pages, details) => void` | 页面栈及其变更。 |
-| `onAction` | `(value, details) => unknown` | 命令运行时回调；返回 Promise 进入待决态。 |
+| `onAction` | `(value, details) => unknown` | 命令运行时回调；`details.source` 说明如何选中（如 `"agent"`）；返回 Promise 进入待决态。 |
 | `items` / `emptyItems` | `CommandData` | 数据驱动的命令；搜索为空时显示 `emptyItems`。 |
 | `filter` | `SearchFilter<string>` | `"fuzzy"`、`"contains"`、`"startsWith"`、函数或 `false`。 |
 | `autoHighlight` | `boolean` | 是否自动高亮首条 / 最佳匹配，默认开。 |
@@ -144,7 +164,7 @@ Command 不是弹出层，没有锚点变量；给列表限高并滚动即可，
 | `status` / `onLoadMore` | `AsyncOptionsStatus` / `() => void` | 异步加载状态与加载下一页。 |
 | `controller` | `object` | 用 `createCommandController()` 创建，`run()`、`push()`、`pop()`、`focus()` 等。 |
 
-`CommandItem` 另有 `label`（搜索匹配的文本）、`keywords`、`disabled`、`shortcut`、`page`、`index`、`onSelect`。
+`CommandItem` 另有 `label`（搜索匹配的文本）、`keywords`、`disabled`、`shortcut`、`page`、`index`、`onSelect`（`(event, { source })`）。
 
 ## 键盘与无障碍
 

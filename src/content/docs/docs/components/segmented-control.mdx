@@ -16,7 +16,7 @@ SegmentedControl
 └── SegmentedControlItem
 ```
 
-每个 `SegmentedControlItem` 要有唯一的 `value`，控件的值就是选中项的 value，指示器停在它背后。用 `aria-label` 命名控件，或放进带标签的 [Field](/docs/components/field)。不写 `defaultValue` 时初始没有选中项，`Tab` 落在第一个可用项上。
+每个 `SegmentedControlItem` 要有唯一的 `value`，控件的值就是选中项的 value，指示器停在它背后。值是字符串，所以数字（如天数范围）请传 `String(days)`，再用 `Number(value)` 转回新值。用 `aria-label` 命名控件，或放进带标签的 [Field](/docs/components/field)。不写 `defaultValue` 时初始没有选中项，`Tab` 落在第一个可用项上。
 
 ## 用法
 
@@ -39,7 +39,7 @@ function Example() {
 }
 ```
 
-`orientation="vertical"` 竖排选项；无论哪个方向，两轴的方向键都能在项间移动，与原生 radio 组一致。`loop`（默认 `true`）让方向键从末项绕回首项，设为 `false` 则停在两端。
+`orientation="vertical"` 竖排选项；在工具栏之外，无论哪个方向，两轴的方向键都能在项间移动，与原生 radio 组一致。`loop`（默认 `true`）让方向键从末项绕回首项，设为 `false` 则停在两端。
 
 ## 指示器
 
@@ -104,6 +104,10 @@ const [view, setView] = React.useState<string | null>("list");
 
 `disabled` 禁用全部项：不可聚焦、不可更改、不提交值；单项 `disabled` 像禁用的原生 radio，方向键跳过它。包裹在禁用的 `fieldset` 里效果相同。
 
+## 工具栏
+
+放进[工具栏](/docs/components/toolbar)后，控件加入工具栏唯一的 Tab 停靠点。方向键沿工具栏的轴向在它的项与工具栏其他项之间移动焦点而不选中任何项，`Space` 或 `Enter` 选中聚焦项。禁用的工具栏或工具栏组会禁用这些项，但它们仍可聚焦。
+
 ## 样式与状态
 
 各部件带 `data-slot`：`segmented-control`、`segmented-control-item`、`segmented-control-indicator`。控件与项带 `data-disabled` / `data-readonly` / `data-required`，项另有 `data-checked` / `data-unchecked`，控件与指示器带 `data-orientation`。
@@ -154,6 +158,7 @@ const [view, setView] = React.useState<string | null>("list");
 - 方向键移到相邻项并选中它，跳过禁用项，默认首尾环绕；横竖两轴的方向键都有效。
 - `Space` 选中聚焦的项；`Enter` 提交所在表单。
 - 只读时方向键只移动焦点；禁用项不可聚焦。
+- 在工具栏内，方向键只移动不选中，`Enter` 选中聚焦项，见[工具栏](/docs/components/toolbar)。
 
 ## 相关组件
 

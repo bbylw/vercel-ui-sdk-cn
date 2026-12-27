@@ -22,7 +22,7 @@ Carousel
 └── CarouselPlayToggle
 ```
 
-`CarouselViewport` 是滚动窗口，`CarouselContent` 是排成一行的 flex 容器（纵向时为列），`CarouselItem` 是幻灯片。根上用 `aria-label` 命名整个轮播。视口的 `overflow`、`scroll-snap-type`、`overscroll-behavior` 由组件以内联样式写入，你只需给幻灯片定宽并禁止收缩。
+`CarouselViewport` 是滚动窗口，`CarouselContent` 是排成一行的 flex 容器（纵向时为列），`CarouselItem` 是幻灯片。根上用 `aria-label` 命名整个轮播。视口的 `overflow`、`scroll-snap-type`、`overscroll-behavior` 由组件以内联样式写入，你只需给幻灯片定宽并禁止收缩。屏幕阅读器把根读作「carousel」、每张幻灯片读作「slide」；其他语言可在根与幻灯片上传 `aria-roledescription`，轮播禁用时不要传，因为那时没有角色。
 
 ## 用法
 
@@ -73,7 +73,7 @@ function Example() {
 </Carousel>
 ```
 
-页数要测量后才知道，测量前 `state.pageCount` 为 `null`。`CarouselIndicatorGroup` 的 children 可以写成 `(state) => ...`，按实际页数渲染。
+页数要测量后才知道，测量前 `state.pageCount` 为 `null`；`state.canPrevious` 与 `state.canNext` 说明前后是否还有页可去。`CarouselIndicatorGroup` 的 children 可以写成 `(state) => ...`，按实际页数渲染。
 
 ## 循环与对齐
 
@@ -107,7 +107,22 @@ function Example() {
 
 `page` 加 `onPageChange(page, details)` 接管当前页，`details.reason` 有 `previous-press`、`next-press`、`item-press`、`list-navigation`、`swipe`、`scroll`、`timeout`、`content-resize`、`imperative`；调用 `details.cancel()` 取消变更，幻灯片弹回原页。`onPageChangeComplete(page)` 在滑动停稳后运行一次，适合在这里加载下一页图片等会卡顿的工作。
 
-根上的 `--carousel-progress` 每帧更新滚动进度（首页 0，末页 1，`loop` 时循环往返），不触发重渲染，进度条可以纯 CSS 跟随。每张幻灯片另有各自的 `--carousel-item-progress`（停在当前页时为 0，在前方一页时趋向 1，在后方一页时趋向 -1），可用 `var(--carousel-item-progress, 0)` 在纯 CSS 中做淡入、缩放或倾斜效果。`createCarouselController()`（来自 `@ui-sdk/react/carousel`）创建控制器传给 `controller`，提供 `getPage / getPageCount / setPage / next / previous / canNext / canPrevious / getProgress / isPlaying / setPlaying / play / pause`。`CarouselPrevious`、`CarouselNext`、`CarouselIndicatorGroup`、`CarouselPlayToggle` 也各自接受 `controller`，可以从轮播外部驱动它。参见[控制器](/docs/concepts/controllers)。
+根上的 `--carousel-progress` 每帧更新滚动进度（首页 0，末页 1，`loop` 时循环往返），不触发重渲染，进度条可以纯 CSS 跟随。每张幻灯片另有各自的 `--carousel-item-progress`（停在当前页时为 0，在前方一页时趋向 1，在后方一页时趋向 -1），可用 `var(--carousel-item-progress, 0)` 在纯 CSS 中做淡入、缩放或倾斜效果。根上的 `--carousel-page-height` 是当前页最高幻灯片的高度（如 `320px`）；想让横向轮播随幻灯片高度伸缩，给视口 `height: var(--carousel-page-height)`、给内容 `align-items: start`，幻灯片就保持各自高度。`createCarouselController()`（来自 `@ui-sdk/react/carousel`）创建控制器传给 `controller`，提供 `getPage / getPageCount / setPage / next / previous / canNext / canPrevious / getProgress / isPlaying / setPlaying / play / pause`。`CarouselPrevious`、`CarouselNext`、`CarouselIndicatorGroup`、`CarouselPlayToggle` 也各自接受 `controller`，可以从轮播外部驱动它。控制器的 `subscribe(listener)` 在轮播变化以及挂载或离开时调用 `listener`，因此页码、页数与能否前后翻页可以显示在任何地方：
+
+```tsx
+const page = useSyncExternalStore(
+  carousel.subscribe,
+  () => carousel.getPage() ?? 1,
+  () => 1,
+);
+const canNext = useSyncExternalStore(
+  carousel.subscribe,
+  () => carousel.canNext() ?? false,
+  () => false,
+);
+```
+
+参见[控制器](/docs/concepts/controllers)。
 
 ## 样式与状态
 

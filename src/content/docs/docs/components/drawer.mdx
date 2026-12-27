@@ -51,6 +51,8 @@ function Example() {
 
 长内容放进内部 `min-h-0 flex-1 overflow-y-auto` 区域：向下拖先滚动内容，滚到顶后同一手势接着移动抽屉，关一张长面板不需要拖两次。面板内的输入框、滑块和颜色区域会保留各自的拖拽；如果你有自定义的拖拽表面（如画布或地图），给它加上 `data-drawer-no-drag`，从那里开始的拖拽就不会拖动抽屉。
 
+挂载时已经打开的抽屉会跳过入场动画，所以服务端渲染为打开的抽屉不会在页面加载时升起。想让它滑入，先以关闭状态挂载，下一帧再打开。
+
 ## 吸附点与手柄
 
 `snapPoints` 是面板可以停靠的位置：`0.5` 是视口的一半，大于 1 的数字与 `"320px"` 是像素，还支持 `"20rem"`、`"50%"` 与 `"content"`（自身尺寸，默认）。打开时停在第一个点或 `defaultSnapPoint`，拖拽后就近停靠，快速轻扫可以跳过中间点。面板的 CSS 尺寸是上限：想让最大点接近全屏，给内容设 `h-[calc(100dvh-3rem)]` 之类的高度。
@@ -72,6 +74,14 @@ function Example() {
 ## 方向与模态阈值
 
 `side` 选择 `bottom` / `top` / `left` / `right`，逻辑值 `start` / `end` 跟随书写方向，内容的 `data-side` 给出解析后的物理边。侧边抽屉可设 `preventEdgeSwipe` 阻止 iOS Safari 的边缘返回手势（代价是贴边的点击也失效）。
+
+`presentation="auto"` 的弹出层在小型触摸屏上显示为 sheet。想让抽屉在同一点切换（例如侧边面板在手机上变成底部面板），在抽屉打开时从 `@ui-sdk/core` 读取 `matchesSheet()`；服务端返回 `false`。
+
+```ts
+import { matchesSheet } from "@ui-sdk/core";
+
+const side = matchesSheet() ? "bottom" : "right";
+```
 
 `modalAbove` 让地图式交互成为可能：停在该吸附点及以下时页面可用、不压暗、不锁滚动、无 `aria-modal`（`data-interactive` 标记此态）；高于它才应用 `modal`（`true` / `"trap-focus"` / `false`，同 Dialog）。切换发生在面板停稳时，不移动焦点。`dismissible={false}` 时 Esc、外部按压、返回手势与滑动都关不掉，`onDismissAttempt` 报告尝试，面板会弹回。
 

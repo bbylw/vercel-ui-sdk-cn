@@ -68,7 +68,7 @@ const components = agent.snapshot();
 ]
 ```
 
-`ref` 标识这个组件，`actions` 列出它此刻能让智能体做的事。快照里也可能包含已离开页面的组件（如关闭的标签页里的字段），标记为 `offPage: true`。超过 100 个组件时列出前 100 个并附一条说明还有多少，用 `query` 找其余。
+`ref` 标识这个组件，`actions` 列出它此刻能让智能体做的事。快照包含 ui-sdk 组件；普通的 `<a href>` 或路由链接不是 ui-sdk 组件，智能体找不到也按不了它。想让智能体跟随某个链接，用 `Button` 渲染它（见[按钮](/docs/components/button)的链接一节），它就会带 `press` 动作出现在快照里。快照里也可能包含已离开页面的组件（如关闭的标签页里的字段），标记为 `offPage: true`。超过 100 个组件时列出前 100 个并附一条说明还有多少，用 `query` 找其余。
 
 ## 改变值
 
@@ -80,7 +80,7 @@ const result = await agent.act({
 });
 ```
 
-输入框现在读到 **Atlas**，它的 `onValueChange` 以 `details.source === "agent"` 运行，应用可据此响应或取消。可用标签或快照里的 `ref`：标签按整词匹配，忽略大小写与重音，`"project name"` 也行；标签有歧义时桥返回错误并列出匹配项，用具体的 `ref` 选定一个。
+输入框现在读到 **Atlas**，它的变更回调收到 `source: "agent"`，应用可据此响应或取消。可用标签或快照里的 `ref`：标签按整词匹配，忽略大小写与重音，`"project name"` 也行；标签有歧义时桥返回错误并列出匹配项，用具体的 `ref` 选定一个。
 
 `result.steps` 报告每步改了什么，`result.values` 含当前字段值。回调可能取消变更，需要确认实际生效时检查这些值。一次调用放多个步骤会按序执行；某步失败时 `result.ok` 为 `false`、`result.error` 说明哪步为何失败，之前的步骤保持已应用。
 
@@ -102,10 +102,10 @@ const [region] = found;
 
 ## 接入你的工具
 
-`agentTools` 用名称、描述与 JSON Schema 描述 `snapshot`、`act`、`query`：
+`agentTools` 用名称、描述与 JSON Schema 描述 `snapshot`、`act`、`query`。同时安装 `@ui-sdk/core`，因为框架包只把它列为 peer；从 `@ui-sdk/core/agent` 导入，这样在服务端或浏览器里都能用：
 
 ```ts
-import { agentTools } from "@ui-sdk/react/agent";
+import { agentTools } from "@ui-sdk/core/agent";
 ```
 
 设置你的智能体工具时用这些定义，把每个工具调用路由到 `agent` 上对应的方法并把结果返回给模型。具体如何注册与处理由你的模型 SDK 决定。

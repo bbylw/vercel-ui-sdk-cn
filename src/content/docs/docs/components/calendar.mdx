@@ -125,9 +125,9 @@ const unavailable = [
 
 `CalendarMonthSelect` 与 `CalendarYearSelect` 是原生 `select`，用于直接跳到某个日期（例如生日）。年份选项从 `min` 到 `max`，没有边界时取当前显示年份的前后各十年，超出边界的月份被禁用。它们以 `select-change` 原因更新第一个显示的月份。想用自己的选择器时，改为控制日历的 `month`，并在日历里保留一个 `CalendarHeading`（可以视觉隐藏），让网格仍有名称。
 
-`locale` 决定月份名、星期表头与完整日期标签，不传时挂载后跟随页面 `lang`，再退回浏览器语言；服务端与客户端首帧用英文。每周第一天跟随地区，也可以用 `weekStartsOn` 固定（0 是周日）。`weekdayFormat` 与 `monthFormat` 取 `"narrow"`、`"short"`、`"long"`，屏幕阅读器仍读完整名称。中文月历通常写成 `<Calendar locale="zh-CN" weekStartsOn={1} weekdayFormat="short" monthFormat="long">`。
+`locale` 决定月份名、星期表头与完整日期标签，不传时挂载后跟随页面 `lang`，再退回浏览器语言；服务端与客户端首帧用英文。每周第一天跟随地区，也可以用 `weekStartsOn` 固定（0 是周日）。`weekdayFormat` 取 `"narrow"`、`"short"`、`"long"` 或 `"two-letter"`（如 Su、Mo，适合紧凑月历；两字母会重复的语言退回短名），`monthFormat` 取 `"narrow"`、`"short"`、`"long"`，屏幕阅读器仍读完整名称。需要其他标签时，给 `CalendarWeekday` 传自己的 children 或状态函数（状态含 `label` 与完整 `name`）。中文月历通常写成 `<Calendar locale="zh-CN" weekStartsOn={1} weekdayFormat="short" monthFormat="long">`。
 
-日期始终是公历；`today` 与 `timeZone` 决定「今天」是哪一天，用于 `aria-current` 与起始月份，默认在客户端按浏览器时区读取。
+日期始终是公历；`today` 与 `timeZone` 决定「今天」是哪一天，用于 `aria-current` 与起始月份，默认在客户端按浏览器时区读取。没有选中值或起始月份时，服务端不渲染月份，日期在页面加载后填入；要服务端渲染月份，请传 `defaultMonth` 或 `today`。
 
 ## 受控与控制器
 
@@ -227,7 +227,7 @@ function apply(range: readonly string[]) {
 | `months` / `pageBy` | `number` / `"month" \| "page"` | 并排月数；翻月步长。 |
 | `fixedWeeks` / `showOutsideDays` | `boolean` | 固定六周；是否显示相邻月份日期。 |
 | `locale` / `weekStartsOn` | `string` / `number` | 语言与每周第一天。 |
-| `weekdayFormat` / `monthFormat` | `"long" \| "short" \| "narrow"` | 星期表头与月份名的写法。 |
+| `weekdayFormat` / `monthFormat` | `"long" \| "short" \| "narrow"`（`weekdayFormat` 另有 `"two-letter"`） | 星期表头与月份名的写法。 |
 | `today` / `timeZone` | `string` | 今天的日期与判断今天所用时区。 |
 | `minDays` / `maxDays` / `allowUnavailable` | `number` / `number` / `boolean` | 范围天数上下限；范围是否可含不可选日期。 |
 | `onFocusedChange` / `onAnchorChange` | `(date, details) => void` | 焦点移到另一天前；范围起点变化前，取消则保持原状。 |

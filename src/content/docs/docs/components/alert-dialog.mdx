@@ -108,6 +108,8 @@ async function archive() {
 
 要复用自定义外观，用 `createConfirm<Payload>()` 创建确认函数，把它的 `controller` 传给一个 `AlertDialog`，内容从 `state.payload` 读取每次提问的数据。同一个确认函数的多次调用会排队，前一个有答案后一个才出现。
 
+传 `signal` 可撤回一个不再需要回答的问题：`confirm(payload, { signal })` 在 signal 中止时 resolve `false`，已打开的对话框会关闭，还在排队的提问会移出队列。
+
 ## 受控与嵌套
 
 传 `open` 与 `onOpenChange` 接管开合；`details.returnValue` 是关闭它的 Close 部件的 `value`，`details.cancel()` 可拦截变更。对话框可以嵌套：Esc 只关最上层，下层内容带 `data-nested-open`，可据此压暗或缩放。内层以 `"confirm"` 关闭时在外层 `onOpenChange` 里一并关掉外层，即可「答完最后一问就全部关闭」。

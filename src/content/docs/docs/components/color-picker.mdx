@@ -25,7 +25,7 @@ ColorPicker
     └── ColorPickerSwatchItem
 ```
 
-每个部件都可选，按需用。`ColorPicker` 持有值并作为各部件的分组；`ColorPickerArea` 编辑两个通道（如横向饱和度、纵向亮度），背景由 `--color-area-background` 绘制；`ColorPickerAreaCanvas` 逐像素绘制渐变画不出的通道（如 OKLCH 的 `chroma` 与 `lightness`）；`ColorPickerSlider` 编辑一个 `channel`；`ColorPickerSwatch` 显示当前色；`ColorPickerInput` 在 `Enter` 或失焦时读任意 CSS 颜色；`ColorPickerChannelInput` 以人们读的单位编辑一个通道；`ColorPickerEyeDropper` 从屏幕取色；`ColorPickerSwatches` 与 `ColorPickerSwatchItem` 是预设色列表。每个部件把颜色写为 `--color-picker-color`，选择器还渲染一个供表单提交的隐藏 input。
+每个部件都可选，按需用。`ColorPicker` 持有值并作为各部件的分组；`ColorPickerArea` 编辑两个通道（如横向饱和度、纵向亮度），背景由 `--color-area-background` 绘制；`ColorPickerAreaCanvas` 逐像素绘制渐变画不出的通道（如 OKLCH 的 `chroma` 与 `lightness`）；`ColorPickerSlider` 编辑一个 `channel`（色相滑块还会设置 `--color-slider-spectrum`，即全饱和度的所有色相）；`ColorPickerSwatch` 显示当前色；`ColorPickerInput` 在 `Enter` 或失焦时读任意 CSS 颜色；`ColorPickerChannelInput` 以人们读的单位编辑一个通道；`ColorPickerEyeDropper` 从屏幕取色；`ColorPickerSwatches` 与 `ColorPickerSwatchItem` 是预设色列表。每个部件把颜色写为 `--color-picker-color`，选择器还渲染一个供表单提交的隐藏 input。
 
 ## 用法
 
@@ -112,7 +112,7 @@ OKLCH 按人眼均匀分布颜色，其可显示边界是一条曲线，渐变�
 
 ## 样式与状态
 
-部件无样式，只给拇指必要定位：拇指为 `position: absolute` 并以百分比内联样式定位，用 `translate: -50% -50%` 居中到其点。给区域和滑块一个尺寸及其背景变量。每个部件把颜色写为 `--color-picker-color`，区域背景为 `--color-area-background`，滑块背景为 `--color-slider-background`，区域拇指位置为 `--area-x` / `--area-y`（0 到 1），滑块拇指位置为 `--color-slider-thumb-position`。状态属性有 `data-disabled`、`data-readonly`、`data-required`、`data-out-of-gamut`，滑块带 `data-channel` 与 `data-orientation`，预设项带 `data-selected`：
+部件无样式，只给拇指必要定位：拇指为 `position: absolute` 并以百分比内联样式定位，用 `translate: -50% -50%` 居中到其点。给区域和滑块一个尺寸及其背景变量。每个部件把颜色写为 `--color-picker-color`，区域背景为 `--color-area-background`，滑块背景为 `--color-slider-background`（色相滑块另有 `--color-slider-spectrum`），区域拇指位置为 `--area-x` / `--area-y`（0 到 1），滑块拇指位置为 `--color-slider-thumb-position`。状态属性有 `data-disabled`、`data-readonly`、`data-required`、`data-out-of-gamut`，滑块带 `data-channel` 与 `data-orientation`，预设项带 `data-selected`：
 
 ```css
 [data-slot="color-picker-area"] {
@@ -150,7 +150,7 @@ OKLCH 按人眼均匀分布颜色，其可显示边界是一条曲线，渐变�
 
 ## 键盘与无障碍
 
-没有覆盖颜色选择器的 WAI-ARIA 模式，故由已有模式组合：选择器是一个 group，区域拇指与各滑块拇指遵循 slider 模式（区域拇指同时报两个通道，如「饱和度 76%，亮度 96%」），预设遵循 listbox 模式并按颜色命名（如「鲜红」）。拇指、输入框与预设默认以英文命名，传 `aria-label` 可用其他语言命名。
+没有覆盖颜色选择器的 WAI-ARIA 模式，故由已有模式组合：选择器是一个 group，区域拇指与各滑块拇指遵循 slider 模式（区域拇指同时报两个通道，如「饱和度 76%，亮度 96%」），预设遵循 listbox 模式并按颜色命名（如「鲜红」）。拇指、输入框与预设默认以英文命名，传 `aria-label` 可用其他语言命名。区域拇指还会用英文读出两个通道的值（如「Saturation 50%, Brightness 30%」）：传 `aria-valuetext` 用其他语言按当前值拼出这句话，它会随每次移动更新。
 
 | 按键 | 行为 |
 | --- | --- |

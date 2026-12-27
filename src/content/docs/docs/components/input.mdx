@@ -81,7 +81,7 @@ const [name, setName] = React.useState("Hollis Grant");
 />;
 ```
 
-`onValueChange(value, details)` 的 `details.reason` 区分来源：键入为 `input-change`、清除按钮为 `clear-press`、表单重置为 `reset`、控制器为 `imperative`。
+`onValueChange(value, details)` 的 `details.reason` 区分来源：键入为 `input-change`、清除按钮为 `clear-press`、表单重置为 `reset`、控制器为 `imperative`。表单重置会保持受控输入框不变，除非你也传了 `defaultValue`：此时重置会以 `"reset"` 原因通过 `onValueChange` 请求那个值。
 
 ## 控制器
 

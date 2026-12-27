@@ -142,7 +142,7 @@ const [saving, setSaving] = React.useState(false);
 [dir="rtl"] [data-slot="switch"][data-checked] [data-slot="switch-thumb"] { translate: -1rem 0; }
 ```
 
-用 `translate` 滑动滑块，并在 `dir="rtl"` 下反向。`Switch` 与 `SwitchThumb` 都接受 `render`：传元素时它的 props 与部件 props 合并，传函数时收到 props 与状态，可以按 `state.checked` 渲染不同图标，但要保留部件的 props，语义与键盘行为才不会断。详见[样式与动画](/docs/concepts/styling-and-animation)与[部件与组合](/docs/concepts/parts-and-composition)。
+用 `translate` 滑动滑块，并在 `dir="rtl"` 下反向。`Switch` 与 `SwitchThumb` 都接受 `render`：传元素时它的 props 与部件 props 合并，传函数时收到 props 与状态，可以按 `state.checked` 渲染不同图标，但要保留部件的 props，语义与键盘行为才不会断。请渲染按钮或其他非 `<input>` 的元素，因为开关会自己渲染一个参与表单的隐藏原生复选框。详见[样式与动画](/docs/concepts/styling-and-animation)与[部件与组合](/docs/concepts/parts-and-composition)。
 
 ## API
 

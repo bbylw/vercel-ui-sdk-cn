@@ -76,7 +76,7 @@ function Example() {
 
 ## 拖放、粘贴与整页接收
 
-拖放区在拖入时暴露 `data-dragging`，并按浏览器在放下前给出的文件信息暴露 `data-drag-accept` 或 `data-drag-reject`。`pasteTarget` 让它额外从别处接收粘贴的文件（`"document"`、元素、CSS 选择器或返回元素的函数，如消息文本框），文本粘贴保持原样：
+拖放区在拖入时暴露 `data-dragging`，并按浏览器在放下前给出的文件信息暴露 `data-drag-accept` 或 `data-drag-reject`。`pasteTarget` 让它额外从别处接收粘贴的文件（`"document"`、元素、CSS 选择器或返回元素的函数，如消息文本框），文本粘贴保持原样，即使旁边带着文字的图片（如从电子表格复制的单元格）也一样：
 
 ```tsx
 const message = React.useRef<HTMLTextAreaElement>(null);

@@ -75,7 +75,7 @@ const roles = [
 </Select>;
 ```
 
-分组用 `{ type: "group", label, items }`。需要搜索时加 `SelectInput`，`filter` 控制匹配方式（`"contains"`、`"startsWith"`、自定义函数或 `false` 保留全部，用于服务端已过滤的结果）；`onQueryChange(query, details)` 的 `details.composing` 指示输入法是否仍在组合中。
+分组用 `{ type: "group", label, items }`。需要搜索时加 `SelectInput`，`filter` 控制匹配方式（`"contains"`、`"startsWith"`、自定义函数或 `false` 保留全部，用于服务端已过滤的结果）；`onQueryChange(query, details)` 的 `details.composing` 指示输入法是否仍在组合中。列表可滚动时，鼠标用户可以在 `SelectList` 的项外放 `SelectScrollUpArrow` 与 `SelectScrollDownArrow`：指针停在上面即向该方向滚动，列表滚到头时对应箭头隐藏，所以短列表不会显示它们。
 
 ## 多选
 
@@ -107,6 +107,17 @@ const [value, setValue] = React.useState<string | null>("editor");
 ```
 
 `onValueChange(value, details)` 的 `details.reason` 说明变更来源，`details.cancel()` 可拦截。要从组件树外命令它，用 `createSelectController()` 创建控制器传给根，调用 `open / close / setValue / getValue / isOpen`。参见[控制器](/docs/concepts/controllers)。
+
+## 焦点
+
+列表打开时，焦点移到选中项；有搜索框时移到搜索框。轻点（触摸）打开则聚焦列表本身，避免弹出软键盘。在 `SelectContent` 上设 `initialFocus` 可指定焦点起点（轻点也生效），`finalFocus` 指定关闭后焦点去向，取值与[弹出框](/docs/concepts/popups)相同。
+
+```tsx
+<SelectContent initialFocus="input" finalFocus="#quantity">
+  <SelectInput aria-label="搜索水果" />
+  <SelectList />
+</SelectContent>
+```
 
 ## 样式与状态
 

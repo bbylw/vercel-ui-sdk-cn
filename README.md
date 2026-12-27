@@ -2,7 +2,7 @@
 
 一套面向智能体（agent）的「行为」库，用于构建下一代用户界面。
 
-键盘导航、焦点管理、选择、关闭、弹出层、拖拽以及它们所需的 ARIA 语义都封装在 `@ui-sdk/core` 中，并提供了适配 React、Vue、Svelte、Solid 与 Web Components 的适配器。
+键盘导航、焦点管理、选择、关闭、弹出层、拖拽以及它们所需的 ARIA 语义都封装在 `@ui-sdk/core` 中，并提供了适配 React、Vue、Svelte、Solid、Web Components 与 Angular 的适配器。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vercel-labs/ui/main/assets/behaviors-dark.svg">
@@ -19,7 +19,7 @@ UI SDK 目前处于 Beta 阶段。请安装核心包以及对应框架的适配�
 npm install @ui-sdk/react @ui-sdk/core
 ```
 
-若使用其他框架，请将 `@ui-sdk/react` 替换为 `@ui-sdk/vue`、`@ui-sdk/svelte`、`@ui-sdk/solid` 或 `@ui-sdk/web`。
+若使用其他框架，请将 `@ui-sdk/react` 替换为 `@ui-sdk/vue`、`@ui-sdk/svelte`、`@ui-sdk/solid`、`@ui-sdk/web` 或 `@ui-sdk/angular`。
 
 然后为你的智能体添加 UI SDK skill：
 
@@ -190,6 +190,10 @@ createParts(searchField, {
 [SECURITY.md](https://github.com/vercel-labs/ui/blob/main/SECURITY.md) 的说明，负责任地报告至
 [responsible.disclosure@vercel.com](mailto:responsible.disclosure@vercel.com)。
 
-## Beta 条款
+## Beta
 
-UI SDK 目前处于 Beta 阶段，并受 [Vercel Beta 条款](https://vercel.com/docs/release-phases/public-beta-agreement) 约束；在正式发布之前，框架、API、文档与行为都可能发生变化。
+UI SDK 目前处于 Beta 阶段。在正式发布之前，框架、API、文档与行为都可能发生变化。
+
+## 许可
+
+基于 [Apache License 2.0](https://github.com/vercel-labs/ui/blob/main/LICENSE) 授权。

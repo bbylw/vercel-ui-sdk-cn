@@ -75,7 +75,18 @@ function Example() {
 
 ## 延迟与分组
 
-`delay` 是指针停留多久后打开，默认 600 毫秒；`closeDelay` 是指针离开触发器与提示后多久关闭，默认 0；键盘聚焦立即打开。提示无需 provider 自动分组：一个打开着或刚关闭不久时，悬停下一个立即打开，且同一时刻只有一个打开，沿工具栏移动就像一条跟着指针的提示；立即打开的提示带 `data-instant`，可跳过动画。`disabled` 阻止打开，触发器照常工作。
+`delay` 是指针停留多久后打开，默认 600 毫秒；`closeDelay` 是指针离开触发器与提示后多久关闭，默认 0；键盘聚焦立即打开。提示无需 provider 自动分组：一个打开着或关闭不到 400 毫秒时，悬停下一个立即打开，且同一时刻只有一个打开，沿工具栏移动就像一条跟着指针的提示；立即打开的提示带 `data-instant`，可跳过动画。共享延迟也没有 provider：想让应用里所有提示用同一个延迟，在自己的组件里渲染 `Tooltip` 并统一设置一次，到处使用它：
+
+```tsx
+import { Tooltip as TooltipRoot } from "@ui-sdk/react/tooltip";
+import type * as React from "react";
+
+function Tooltip(props: React.ComponentProps<typeof TooltipRoot>) {
+  return <TooltipRoot delay={300} {...props} />;
+}
+```
+
+`disabled` 阻止打开，触发器照常工作。
 
 ```tsx
 <Tooltip delay={300} closeDelay={150} disabled={!showHints}>

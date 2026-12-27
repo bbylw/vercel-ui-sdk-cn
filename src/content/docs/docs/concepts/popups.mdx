@@ -11,6 +11,8 @@ sidebar:
 
 弹出层内容在组件树的原位置渲染，但通过顶层显示，因此不会被 `overflow: hidden` 或 transform 祖先裁剪，也天然盖住页面其余部分。你不需要 portal，也不需要手动管 z-index。
 
+CSS 选择器也会以同样的方式触达它们：父级针对子元素的规则（如 `& > *`、`:first-child`）或 `space-y-*`、`divide-y`、`*:` 这类工具类，也会匹配位于这些子元素中的打开内容。顶层只是把它移出父级的布局，并没有移出父级的选择器。写这类规则时跳过打开的内容（它带 `popover` 属性，如 `& > :not([popover])`），或用 `container` 把它渲染到别处。
+
 core 在弹出层上设置定位变量，供你使用：
 
 - `--anchor-width` / `--anchor-height`：锚点尺寸，常用来让列表和触发器同宽。
@@ -23,6 +25,8 @@ core 在弹出层上设置定位变量，供你使用：
   transform-origin: var(--transform-origin);
 }
 ```
+
+`side` 也接受 `inline-start` 与 `inline-end`，即 CSS 逻辑属性里的 `start` 与 `end`。
 
 ## 模态与 inert
 
@@ -64,6 +68,39 @@ Escape 会先到达弹出层内部的元素。如果内部控件处理了该按�
 <Aside type="note" title="关闭的弹出层">
 关闭后内容默认卸载；带 `keepMounted` 时保留但隐藏（`hidden`），供动画库驱动退场。无论哪种，`data-open` / `data-closed` 都如实反映状态。
 </Aside>
+
+## 其他包的浮层
+
+其他包提供的 toaster 或聊天挂件渲染在顶层之外，打开的模态对话框会盖住它并让它 inert。用一个组件把它包起来放进顶层，并用 `@ui-sdk/core` 的 `bindPersistentLayer` 绑定：
+
+```tsx
+"use client";
+
+import { bindPersistentLayer } from "@ui-sdk/core";
+import * as React from "react";
+
+function AboveModals({ children }: { children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const wrapper = ref.current!;
+    wrapper.showPopover();
+    const release = bindPersistentLayer(wrapper);
+    return () => {
+      release();
+      wrapper.hidePopover();
+    };
+  }, []);
+  return (
+    <div ref={ref} popover="manual" className="above-modals">
+      {children}
+    </div>
+  );
+}
+
+export { AboveModals };
+```
+
+把 toaster 放进去（如 `<AboveModals><Toaster /></AboveModals>`），并给 `.above-modals` 去掉浏览器给 popover 的边框、内边距与背景的样式（见 `@ui-sdk/core` 的 `bindPersistentLayer` 文档）。toaster 就会显示在所有模态之上，按钮能接收按压，按下也不会关闭对话框。
 
 ## 试一试
 

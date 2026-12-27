@@ -91,7 +91,7 @@ import { withSource } from "@ui-sdk/react/observe";
 
 ## 渲染成链接
 
-给 `render` 传一个 `<a>` 或路由链接（如 Next.js 的 `<Link href="/settings" />`），它保留 `href` 与链接语义，包括在新标签页打开。按钮的点击处理器会先执行，禁用或等待态时会阻止路由跳转。禁用的链接不能导航，也离开 Tab 序列。
+给 `render` 传一个 `<a>` 或路由链接（如 Next.js 的 `<Link href="/settings" />`），它保留 `href` 与链接语义，包括在新标签页打开。按钮的点击处理器会先执行，禁用或等待态时会阻止路由跳转。禁用的链接不能导航，也离开 Tab 序列。没有 `href` 的 `<a>` 在给它 `role="link"` 时仍保持链接语义。
 
 ```tsx
 <Button render={<a href="/docs/getting-started/installation" />}>开始使用</Button>
@@ -141,6 +141,8 @@ import { withSource } from "@ui-sdk/react/observe";
   }
 }
 ```
+
+`web.css` 会把带 `aria-label` 且只有一个图标的按钮排成方形图标按钮。它看不到直接写在按钮里的文本，所以图标旁要显示的文字请包进元素（如 `<span>团队</span>`），按钮的内边距才会保留；以按钮样式呈现的触发器（如菜单触发器）同理。
 
 详见[样式与动画](/docs/concepts/styling-and-animation)。
 
